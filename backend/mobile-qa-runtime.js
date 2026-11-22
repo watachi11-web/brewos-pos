@@ -10,7 +10,7 @@ const mobileDisabled=new Map();
 function syncMobileControls(){
  const locked=mobileLocked();
  document.querySelectorAll('button,input,select,textarea,[role="button"]').forEach(el=>{
-  if(el.id==='saleRecover'||el.closest('#salePending')||el.closest('#rcptOverlay')||el.closest('#ordersPage')||el.closest('#dashPage')||el.classList.contains('nav-btn'))return;
+  if(el.id==='mobileCartBack'||el.id==='saleRecover'||el.closest('#salePending')||el.closest('#rcptOverlay')||el.closest('#ordersPage')||el.closest('#dashPage')||el.classList.contains('nav-btn'))return;
   if(locked){if(!mobileDisabled.has(el))mobileDisabled.set(el,el.disabled);el.disabled=true;el.setAttribute('aria-disabled','true');}
  });
  if(!locked){for(const [el,disabled]of mobileDisabled){el.disabled=disabled;el.removeAttribute('aria-disabled');}mobileDisabled.clear();}
@@ -80,7 +80,12 @@ openCancelModal=function(){showToast('กรุณาใช้หน้ารา
 const cartHead=document.querySelector('.cart-head');
 if(cartHead){cartHead.tabIndex=0;cartHead.setAttribute('aria-expanded','false');cartHead.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleCartSheet();}});}
 const originalToggleCart=toggleCartSheet;
-toggleCartSheet=function(force){originalToggleCart(force);cartHead?.setAttribute('aria-expanded',String(cartSheetExpanded));};
+const mobileCart=document.querySelector('.cart-col');
+const mobileCartBack=document.createElement('button');mobileCartBack.id='mobileCartBack';mobileCartBack.type='button';mobileCartBack.textContent='← เลือกเมนูต่อ';mobileCartBack.addEventListener('click',()=>toggleCartSheet(false));mobileCart.prepend(mobileCartBack);
+let mobileCartOpener=null;
+const cartBackground=['.topbar','#catTabs','.cust-bar','#backdateBar','.search-bar','#menuCol','.bottom-nav'];
+toggleCartSheet=function(force){const was=cartSheetExpanded;originalToggleCart(force);cartHead?.setAttribute('aria-expanded',String(cartSheetExpanded));document.body.classList.toggle('mobile-cart-open',cartSheetExpanded);for(const selector of cartBackground)document.querySelectorAll(selector).forEach(el=>el.inert=cartSheetExpanded);if(cartSheetExpanded){mobileCart.setAttribute('role','dialog');mobileCart.setAttribute('aria-modal','true');mobileCart.setAttribute('aria-label','ตรวจตะกร้าและชำระเงิน');if(!was){mobileCartOpener=document.activeElement;mobileCartBack.focus();}}else{mobileCart.removeAttribute('role');mobileCart.removeAttribute('aria-modal');if(was&&mobileCartOpener?.isConnected)mobileCartOpener.focus();}};
+mobileCart.addEventListener('keydown',e=>{if(!cartSheetExpanded)return;if(e.key==='Escape'){e.preventDefault();toggleCartSheet(false);return;}if(e.key==='Tab'){const nodes=[...mobileCart.querySelectorAll('button,input,select,[tabindex="0"]')].filter(x=>!x.disabled&&x.getClientRects().length);const first=nodes[0],last=nodes.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}});
 const modalNames={noteOverlay:'หมายเหตุ',modifierOverlay:'ตัวเลือกสินค้า',discOverlay:'ส่วนลด',rcptOverlay:'ใบเสร็จ',cancelOverlay:'คืนสินค้า'};
 for(const [id,name]of Object.entries(modalNames)){
  const overlay=document.getElementById(id);if(!overlay)continue;overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label',name);overlay.tabIndex=-1;let opener=null,opened=false;
