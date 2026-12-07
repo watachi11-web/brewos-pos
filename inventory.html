@@ -50,6 +50,19 @@ button,input,select,textarea{font:inherit} button{cursor:pointer}
 <button class="tab" data-tab="history">ประวัติ</button>
 </nav>
 
+<details class="card" id="newIngredientPanel">
+<summary class="btn ghost">+ เพิ่มวัตถุดิบใหม่ / บรรจุภัณฑ์</summary>
+<p class="muted">สร้างชื่อและหน่วยนับก่อน จากนั้นใช้แท็บ “รับสินค้าเข้า” เพื่อลงจำนวน ราคาซื้อ และรายจ่ายตามใบเสร็จ</p>
+<form id="ingredientForm" onsubmit="event.preventDefault();saveNewIngredient()">
+<div class="grid4">
+<div class="field"><label for="newIngredientName">ชื่อวัตถุดิบ</label><input id="newIngredientName" required maxlength="150"></div>
+<div class="field"><label for="newIngredientUnit">หน่วยที่ใช้ในสูตร / สต็อก</label><select id="newIngredientUnit"><option value="g">กรัม (g)</option><option value="ml">มิลลิลิตร (ml)</option><option value="pcs">ชิ้น (pcs)</option><option value="ฟอง">ฟอง</option><option value="แผ่น">แผ่น</option><option value="ลูก">ลูก</option><option value="แท่ง">แท่ง</option><option value="ใบ">ใบ</option></select></div>
+<div class="field"><label for="newIngredientCategory">หมวด</label><select id="newIngredientCategory"><option value="other">วัตถุดิบ</option><option value="packaging">บรรจุภัณฑ์</option></select></div>
+<div class="field"><label for="newIngredientMin">แจ้งเตือนเมื่อเหลือต่ำกว่า</label><input id="newIngredientMin" type="number" min="0" step="any" value="0" required></div>
+</div>
+<button class="btn orange" id="createIngredientBtn" type="submit">บันทึกวัตถุดิบใหม่</button>
+<p id="ingredientStatus" role="status" aria-live="polite"></p>
+</form></details>
 <section class="panel active" id="panel-stock">
 <div class="card">
 <div class="toolbar">
@@ -103,6 +116,7 @@ button,input,select,textarea{font:inherit} button{cursor:pointer}
 </main>
 <div id="toast" class="toast"></div>
 <script src="purchase-review.js?v=1"></script>
+<script src="ingredient-create.js" defer></script>
 <script src="range-paging.js?v=1"></script>
 <script>
 const API_BASE='https://script.google.com/macros/s/AKfycbxw8XBigvESVUCugH7CNUnTWel_s_oMdRrJ4Bbyeb43wF5gwrUaOXrzKIUADUsPR52Pdg/exec';
