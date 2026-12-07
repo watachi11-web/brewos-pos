@@ -1,0 +1,12 @@
+/* Owner-supplied System Icon Set. Inline SVG inherits each menu's brand color. */
+svg.brewos-system-icon {
+  display: inline-block;
+  width: 20px !important;
+  height: 20px !important;
+  flex: 0 0 20px;
+  vertical-align: middle;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.75 !important;
+  opacity: 1;
+}

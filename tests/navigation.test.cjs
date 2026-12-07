@@ -15,7 +15,8 @@ for (const page of pages) {
     const links = [...html.matchAll(/<a\b[^>]*class="brewos-home-link"[^>]*>[\s\S]*?<\/a>/g)];
     assert.equal(links.length, 1);
     assert.match(links[0][0], /href="dashboard\.html"/);
-    assert.match(links[0][0], />← หน้าหลัก<\/a>/);
+    assert.equal(links[0][0].replace(/<[^>]*>/g, '').trim(), 'หน้าหลัก');
+    assert.match(links[0][0], /aria-hidden="true"/);
     assert.doesNotMatch(links[0][0], /onclick|<button|target=/);
     assert.ok(html.indexOf(links[0][0]) < html.indexOf('<script', html.indexOf('<body')));
     assert.equal((html.match(/href="navigation\.css\?v=1"/g) || []).length, 1);

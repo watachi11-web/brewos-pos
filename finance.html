@@ -847,6 +847,7 @@ button{cursor:pointer}
 
 <!-- BrewOS Phase 8 nav-safe hotfix v6.0.3: restored v5.8.8 Assets + Daily Close shortcuts -->
 <link rel="stylesheet" href="navigation.css?v=1">
+<link rel="stylesheet" href="system-icons.css?v=1">
 </head>
 <body>
 <div class="app">
@@ -865,24 +866,24 @@ button{cursor:pointer}
 
   <nav class="nav">
     <div class="nav-label">Main</div>
-    <a class="nav-item" href="dashboard.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>Dashboard</a>
-    <a class="nav-item" href="pos.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg></span>POS System</a>
-    <a class="nav-item" href="orders.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>Orders</a>
+    <a class="nav-item" href="dashboard.html"><svg class="brewos-system-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> Dashboard</a>
+    <a class="nav-item" href="pos.html"><svg class="brewos-system-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13v3m3-3v3m4-3v3m3-3v3"/></svg> POS System</a>
+    <a class="nav-item" href="orders.html"><svg class="brewos-system-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 10h6m-6 4h6m-6 4h4"/></svg> Orders</a>
 
     <div class="nav-label">Operations</div>
-    <a class="nav-item" href="inventory.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4-8-4zM4 7v10l8 4 8-4V7M12 11v10"/></svg></span>Inventory / อุปกรณ์</a>
-    <a class="nav-item" href="recipe.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>Recipe & Cost</a>
+    <a class="nav-item" href="inventory.html"><svg class="brewos-system-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9M8 5l9 5"/></svg> Inventory / อุปกรณ์</a>
+    <a class="nav-item" href="recipe.html"><svg class="brewos-system-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM3 11h18M3 14h2m14 0h2M10 7h4M8 7a4 4 0 0 1 8 0M8 3V2m8 1V2"/></svg> Recipe & Cost</a>
 
     <div class="nav-label">Business</div>
-    <a class="nav-item" href="crm.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 2.7-7 6-7s6 3 6 7M17 9a3 3 0 0 1 0 6M17 15c2.3.5 4 2.5 4 5"/></svg></span>CRM / ลูกค้า</a>
-    <a class="nav-item active" href="finance.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5A3.5 3.5 0 0 0 6 9.5v0A3.5 3.5 0 0 0 9.5 13h5A3.5 3.5 0 0 1 18 16.5v0A3.5 3.5 0 0 1 14.5 20H7"/></svg></span>Finance</a>
-    <a class="nav-item" href="daily_close.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12l3 3 5-6"/></svg></span>Daily Close</a>
-    <a class="nav-item" href="monthly_control.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 17v-5M12 17V7M17 17v-8"/></svg></span>Monthly Control</a>
-    <a class="nav-item" href="suppliers.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16l1 6H3l1-6zM3 11v8h18v-8M8 15h8"/></svg></span>Suppliers</a>
-    <a class="nav-item" href="reports.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 19l5-6 4 3 7-10"/><path d="M16 6h4v4"/></svg></span>Reports</a>
+    <a class="nav-item" href="crm.html"><svg class="brewos-system-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg> CRM / ลูกค้า</a>
+    <a class="nav-item active" href="finance.html"><svg class="brewos-system-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 7l13-4v2M21 11h-6a3 3 0 0 0 0 6h6M15 14h.1"/></svg> Finance</a>
+    <a class="nav-item" href="daily_close.html"><svg class="brewos-system-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg> Daily Close</a>
+    <a class="nav-item" href="monthly_control.html"><svg class="brewos-system-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 16v-5m5 5V6m5 10V9"/><path d="m6 7 5-4 6 3 4-3"/></svg> Monthly Control</a>
+    <a class="nav-item" href="suppliers.html"><svg class="brewos-system-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h12v12H3zM15 9h4l3 4v4h-7M19 9v4h3"/><circle cx="7" cy="18" r="2" fill="currentColor" stroke="none"/><circle cx="18" cy="18" r="2" fill="currentColor" stroke="none"/></svg> Suppliers</a>
+    <a class="nav-item" href="reports.html"><svg class="brewos-system-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3a9 9 0 1 0 10 10H11zM15 2v7h7a8 8 0 0 0-7-7z"/></svg> Reports</a>
 
     <div class="nav-label">Settings</div>
-    <a class="nav-item" href="settings.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span>Settings</a>
+    <a class="nav-item" href="settings.html"><svg class="brewos-system-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h3m5 0h10M3 12h10m5 0h3M3 18h5m5 0h8"/><circle cx="8.5" cy="6" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/><circle cx="10.5" cy="18" r="2.5"/></svg> Settings</a>
   </nav>
 
   <div class="sidebar-footer">
@@ -897,7 +898,7 @@ button{cursor:pointer}
 </aside>
 
 <main class="main">
-  <nav class="brewos-home-nav" aria-label="กลับหน้าหลัก"><a class="brewos-home-link" href="dashboard.html">← หน้าหลัก</a></nav>
+  <nav class="brewos-home-nav" aria-label="กลับหน้าหลัก"><a class="brewos-home-link" href="dashboard.html"><svg class="brewos-system-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> หน้าหลัก</a></nav>
 
   <header class="topbar">
     <div class="topbar-brandline">
