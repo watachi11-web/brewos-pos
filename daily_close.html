@@ -14,12 +14,13 @@
 @media(max-width:800px){.grid,.payments,.statusGrid{grid-template-columns:1fr 1fr}.bar{grid-template-columns:1fr}.sectionTitle{align-items:stretch;flex-direction:column}.sectionTitle .right{min-width:0;width:100%}}@media(max-width:500px){.grid,.payments,.statusGrid{grid-template-columns:1fr}.wrap{padding:16px}}
 </style>
 <link rel="stylesheet" href="navigation.css?v=1">
+<link rel="stylesheet" href="system-icons.css?v=1">
 </head>
 <body>
 <header>
   <h1>Daily Close & Reconciliation</h1>
   <div class="sub">BrewOS · Brain Brew × Heng Heng · Phase 13 · v6.2.7</div>
-  <nav class="topnav"><a class="brewos-home-link" href="dashboard.html">← หน้าหลัก</a><a href="finance.html">Finance</a><a class="active" href="daily_close.html">Daily Close</a><a href="monthly_control.html">Monthly Control</a></nav>
+  <nav class="topnav"><a class="brewos-home-link" href="dashboard.html"><svg class="brewos-system-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> หน้าหลัก</a><a href="finance.html"><svg class="brewos-system-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 7l13-4v2M21 11h-6a3 3 0 0 0 0 6h6M15 14h.1"/></svg> Finance</a><a class="active" href="daily_close.html"><svg class="brewos-system-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg> Daily Close</a><a href="monthly_control.html"><svg class="brewos-system-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 16v-5m5 5V6m5 10V9"/><path d="m6 7 5-4 6 3 4-3"/></svg> Monthly Control</a></nav>
 </header>
 <div class="wrap">
   <div class="bar"><input id="date" class="input" type="date"><button id="previewBtn" class="btn" onclick="loadPreview()">โหลดสรุปวันที่เลือก</button></div>
