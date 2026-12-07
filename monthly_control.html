@@ -76,7 +76,7 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:11px;background:#fbf7ef
 
   <div class="section">
     <div class="sectionHead">
-      <div><h2>Owner Summary</h2><div class="note">ตัวเลขบัญชีอ่านจาก Finance source of truth โดยตรง</div></div>
+      <div><h2>สรุปซื้อ–ขายรายเดือน</h2><div class="note">เลือกเดือนด้านบน · ยอดตามรายการที่บันทึกในระบบ · ยอดซื้อสต็อกไม่ใช่ต้นทุนสินค้าที่ขาย จึงไม่หักจากกำไรซ้ำ</div></div>
       <div id="periodPill"></div>
     </div>
     <div id="financeKpis" class="grid5"></div>
@@ -308,11 +308,12 @@ function renderFinance(){
   const s=FIN;
   const rev=n(s.revenue?.total), cogs=n(s.cogs), gp=n(s.gross_profit), opex=n(s.total_expenses), dep=n(s.depreciation), net=n(s.net_profit);
   $('financeKpis').innerHTML=
-    kpi('Net Sales',fmt(rev),numberText(s.order_count)+' transactions')+
-    kpi('COGS',fmt(cogs),pct(cogs,rev)+'% of Net Sales')+
-    kpi('Gross Profit',fmt(gp),'GP '+n(s.gross_margin_pct).toFixed(1)+'%','good')+
-    kpi('OpEx + Dep.',fmt(opex+dep),'OpEx '+fmt(opex)+' · Dep '+fmt(dep))+
-    kpi('Net Profit',fmt(net),'NP '+n(s.net_margin_pct).toFixed(1)+'%',net>=0?'good':'bad');
+    kpi('ขายได้',fmt(rev),numberText(s.order_count)+' บิลในเดือนที่เลือก')+
+    kpi('ซื้อวัตถุดิบ / บรรจุภัณฑ์',fmt(s.cash_out_by_type?.INVENTORY??s.cash_out_by_type?.inventory),'ยอดซื้อของทั้งเดือน · — คือยังไม่มีข้อมูลยืนยัน')+
+    kpi('ต้นทุนสินค้าที่ขาย',fmt(cogs),pct(cogs,rev)+'% of Net Sales')+
+    kpi('กำไรขั้นต้น',fmt(gp),'GP '+n(s.gross_margin_pct).toFixed(1)+'%','good')+
+    kpi('ค่าใช้จ่าย + ค่าเสื่อม',fmt(opex+dep),'OpEx '+fmt(opex)+' · Dep '+fmt(dep))+
+    kpi('กำไรสุทธิ',fmt(net),'NP '+n(s.net_margin_pct).toFixed(1)+'%',net>=0?'good':'bad');
 
   const bb=s.brand?.bb||{revenue:n(s.revenue?.bb)}, hh=s.brand?.hh||{revenue:n(s.revenue?.hh)};
   const total=Math.max(1,n(bb.revenue)+n(hh.revenue));
