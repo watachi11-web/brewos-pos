@@ -232,7 +232,7 @@ button{cursor:pointer}
 
 <div class="main">
   <!-- LEFT: CART -->
-  <div class="lp">
+  <div class="lp" id="posCart" tabindex="-1">
     <div class="lp-head">
       <div class="lp-title">
         <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
@@ -461,6 +461,7 @@ button{cursor:pointer}
 
 <div class="toast" id="toastEl"></div>
 
+<button type="button" id="mobileCartSummary" onclick="focusPosCart()">ดูตะกร้า · <span id="mobileCartCount">0</span> ชิ้น · <span id="mobileCartTotal">฿0</span></button>
 <script src="ui-safe.js?v=1"></script>
 <script src="api.js"></script>
 <script src="menu-insights.js"></script>
@@ -731,10 +732,13 @@ function getDisc() {
   return discType === 'pct' ? Math.round(s * discValue / 100) : Math.min(discValue, s);
 }
 function getGrand() { return Math.max(0, getSub() - getDisc()); }
+function focusPosCart() { const cartPanel=document.getElementById('posCart'); cartPanel.scrollIntoView({block:'start'}); cartPanel.focus({preventScroll:true}); }
 function renderCart() {
   const items = Object.values(cart);
   const cnt = items.reduce((s,i) => s + i.qty, 0), sub = getSub(), disc = getDisc(), grand = getGrand();
   document.getElementById('cartBadge').textContent = cnt;
+  document.getElementById('mobileCartCount').textContent = cnt;
+  document.getElementById('mobileCartTotal').textContent = '฿'+grand.toFixed(2);
   document.getElementById('cartLineCount').textContent = items.length;
   document.getElementById('cartSubAmt').textContent = '฿' + sub;
   document.getElementById('rpSub').textContent = '฿' + sub.toFixed(2);
@@ -983,5 +987,6 @@ document.querySelectorAll('.modal-bg').forEach(bg => bg.addEventListener('click'
 refreshSalePending();
 loadMenus();
 </script>
+
 </body>
 </html>

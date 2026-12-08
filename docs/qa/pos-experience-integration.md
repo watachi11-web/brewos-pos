@@ -9,3 +9,11 @@ Validation: 35 selected automated tests passed, 0 failed/skipped (navigation, me
 Evidence workspace: outputs/pos-integration-20261208/ (before/after PNGs, check.cjs, result.json). Images use synthetic products. They are not live store screenshots.
 
 Remaining before acceptance: design review of all layouts, category mapping against real catalogue (unknown categories deliberately use generic icon), long cart/modifiers and modal keyboard/focus handling, cash errors, pending/recovery and cross-tab browser E2E, customer linkage and stock-ledger regression with reviewed private baseline, Safari/Firefox, physical iPhone, 200% zoom and assistive technology. Mobile sticky cart summary is not implemented in this slice. This draft is not a complete implementation of every Phase 03 requirement.
+
+## Design review follow-up
+
+Mobile summary now uses renderCart's real count/grand total and focuses the cart panel. It hides while an input or modal is active. Category lookup uses own-property checks with a final generic fallback; inherited-key regression passes. Expanded synthetic browser fixture includes the 9 named food categories plus All and 2 unknown names, 22 products, and 6 populated cart lines at each viewport. These runs do not yet cover distinct modifier variants or discount/note combinations.
+
+Versioned runner: `PLAYWRIGHT_MODULE=/path/to/playwright node tools/qa/pos-experience.cjs` from repository root. Evidence: [mobile populated cart](pos-experience-evidence/populated-390.png), [desktop populated cart](pos-experience-evidence/populated-1440.png), [viewport results](pos-experience-evidence/result.json). The result JSON currently records viewport overflow only; runner assertions additionally check six units and mobile focus transfer. Payment writes are blocked by the fixture.
+
+Previous remaining-work list still applies except that the initial mobile summary is implemented. Modal focus/required modifiers/quantity focus return, full checkout browser E2E and physical keyboard behavior are not certified. Keep Draft; no merge/deploy.
