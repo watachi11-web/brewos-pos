@@ -764,9 +764,9 @@ function renderCart() {
       <div class="ci-right">
         <div class="ci-total">฿${getCartUnitPrice(i) * i.qty}</div>
         <div class="ci-stepper">
-          <button class="cs-btn" aria-label="ลดจำนวน ${escHtml(i.menu.name)}" data-cart-key="${escHtml(i.key)}" data-qty-delta="-1">−</button>
+          <button class="cs-btn" aria-label="ลดจำนวน ${escHtml([i.menu.name,...(i.modifiers||[]).map(m=>modifierOptionName(i.menu,m.option_id))].join(' · '))}" data-cart-key="${escHtml(i.key)}" data-qty-delta="-1">−</button>
           <span class="cs-val">${i.qty}</span>
-          <button class="cs-btn" aria-label="เพิ่มจำนวน ${escHtml(i.menu.name)}" data-cart-key="${escHtml(i.key)}" data-qty-delta="1">+</button>
+          <button class="cs-btn" aria-label="เพิ่มจำนวน ${escHtml([i.menu.name,...(i.modifiers||[]).map(m=>modifierOptionName(i.menu,m.option_id))].join(' · '))}" data-cart-key="${escHtml(i.key)}" data-qty-delta="1">+</button>
         </div>
       </div>
     </div>`).join('');
