@@ -1,0 +1,52 @@
+[
+  {
+    "version": "before",
+    "width": 320,
+    "overflow": false
+  },
+  {
+    "version": "before",
+    "width": 390,
+    "overflow": false
+  },
+  {
+    "version": "before",
+    "width": 768,
+    "overflow": false
+  },
+  {
+    "version": "before",
+    "width": 1024,
+    "overflow": false
+  },
+  {
+    "version": "before",
+    "width": 1440,
+    "overflow": false
+  },
+  {
+    "version": "after",
+    "width": 320,
+    "overflow": false
+  },
+  {
+    "version": "after",
+    "width": 390,
+    "overflow": false
+  },
+  {
+    "version": "after",
+    "width": 768,
+    "overflow": false
+  },
+  {
+    "version": "after",
+    "width": 1024,
+    "overflow": false
+  },
+  {
+    "version": "after",
+    "width": 1440,
+    "overflow": false
+  }
+]
