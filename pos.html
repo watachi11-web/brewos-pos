@@ -709,9 +709,12 @@ function confirmModifiers() {
 }
 function chgQty(key, d) {
   if (!cart[key]) return;
+  const focusWasInCart=document.getElementById('cartItems').contains(document.activeElement);
+  const delta=String(d);
   cart[key].qty += d;
   if (cart[key].qty <= 0) delete cart[key];
   renderCart();
+  if(focusWasInCart){const buttons=[...document.querySelectorAll('#cartItems [data-cart-key]')];const target=buttons.find(b=>b.dataset.cartKey===key&&b.dataset.qtyDelta===delta)||buttons[0]||document.querySelector('.cat-search input');target?.focus();}
 }
 function clearCart() {
   Object.keys(cart).forEach(k => delete cart[k]);
@@ -761,9 +764,9 @@ function renderCart() {
       <div class="ci-right">
         <div class="ci-total">฿${getCartUnitPrice(i) * i.qty}</div>
         <div class="ci-stepper">
-          <button class="cs-btn" data-cart-key="${escHtml(i.key)}" data-qty-delta="-1">−</button>
+          <button class="cs-btn" aria-label="ลดจำนวน ${escHtml(i.menu.name)}" data-cart-key="${escHtml(i.key)}" data-qty-delta="-1">−</button>
           <span class="cs-val">${i.qty}</span>
-          <button class="cs-btn" data-cart-key="${escHtml(i.key)}" data-qty-delta="1">+</button>
+          <button class="cs-btn" aria-label="เพิ่มจำนวน ${escHtml(i.menu.name)}" data-cart-key="${escHtml(i.key)}" data-qty-delta="1">+</button>
         </div>
       </div>
     </div>`).join('');
@@ -959,8 +962,21 @@ function showSuccess(d) {
 function closeSuccess() { cm('successModal'); clearCart(); document.getElementById('recvInput').value = ''; calcChange(); }
 
 // ── MODAL HELPERS ──
-function om(id) { document.getElementById(id).classList.add('open'); }
-function cm(id) { document.getElementById(id).classList.remove('open'); }
+const modalOrigins=new Map(), modalInert=new Map();
+function modalControls(modal){return [...modal.querySelectorAll('button,input,textarea,select,a[href],[tabindex="0"]')].filter(e=>!e.disabled&&e.getClientRects().length);}
+function om(id) {
+  const modal=document.getElementById(id);modalOrigins.set(id,document.activeElement);
+  modal.classList.add('open');modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');
+  const title=modal.querySelector('.modal-title');if(title){title.id=id+'Title';modal.setAttribute('aria-labelledby',title.id);}
+  for(const child of document.body.children){if(child===modal||['SCRIPT','STYLE','LINK'].includes(child.tagName))continue;if(!modalInert.has(child))modalInert.set(child,child.inert);child.inert=true;}
+  modal.inert=false;(modalControls(modal).find(e=>e.matches('input,textarea,select'))||modalControls(modal)[0])?.focus();
+}
+function cm(id) {
+  const modal=document.getElementById(id);modal.classList.remove('open');modal.removeAttribute('aria-modal');
+  for(const [el,was] of modalInert)el.inert=was;modalInert.clear();
+  const origin=modalOrigins.get(id);modalOrigins.delete(id);
+  (origin?.isConnected?origin:document.querySelector('.cat-search input'))?.focus();
+}
 function showLoad() { document.getElementById('loadingBar').style.width='70%'; }
 function hideLoad() { const b=document.getElementById('loadingBar'); b.style.width='100%'; setTimeout(()=>{b.style.width='0';},300); }
 let _tt;
@@ -968,7 +984,13 @@ function toast2(msg) { const t=document.getElementById('toastEl'); t.textContent
 
 // ── KEYBOARD ──
 document.addEventListener('keydown', e => {
-  if (['INPUT','TEXTAREA'].includes(e.target.tagName)) return;
+  const modal=document.querySelector('.modal-bg.open');
+  if(modal){
+    if(e.key==='Escape'){e.preventDefault();cm(modal.id);return;}
+    if(e.key==='Tab'){const nodes=modalControls(modal),first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}
+    return;
+  }
+  if (['INPUT','TEXTAREA','SELECT','BUTTON','A'].includes(e.target.tagName)) return;
   if (e.key === 'Enter') doCheckout();
   if (e.key === 'F2') { e.preventDefault(); openDiscModal(); }
   if (e.key === 'F3') { e.preventDefault(); openNoteModal(); }
@@ -981,7 +1003,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'F9') { e.preventDefault(); setPay(pb[3],'transfer'); }
   if (e.key === 'Escape') document.querySelectorAll('.modal-bg.open').forEach(m=>m.classList.remove('open'));
 });
-document.querySelectorAll('.modal-bg').forEach(bg => bg.addEventListener('click', e => { if(e.target===bg) bg.classList.remove('open'); }));
+document.querySelectorAll('.modal-bg').forEach(bg => bg.addEventListener('click', e => { if(e.target===bg) cm(bg.id); }));
 
 // ── INIT ──
 refreshSalePending();

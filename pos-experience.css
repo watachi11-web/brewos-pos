@@ -28,3 +28,4 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
  #posCart{scroll-margin-top:16px}
  body:has(.modal-bg.open) #mobileCartSummary,body:has(input:focus,textarea:focus,select:focus) #mobileCartSummary{display:none}
 }
+.modal-x{min-width:44px;min-height:44px}.mod-opt{min-height:44px}
