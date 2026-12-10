@@ -1,0 +1,44 @@
+{
+  "synthetic": true,
+  "noLiveSales": true,
+  "results": [
+    {
+      "width": 320,
+      "accessibleNames": true,
+      "selectionStates": true,
+      "fieldErrors": true,
+      "modalLiveRegions": true,
+      "keyboardTrap": true,
+      "focusReturn": true,
+      "cssZoomSimulation": 200,
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "accessibleNames": true,
+      "selectionStates": true,
+      "fieldErrors": true,
+      "modalLiveRegions": true,
+      "keyboardTrap": true,
+      "focusReturn": true,
+      "cssZoomSimulation": 200,
+      "pageErrors": []
+    },
+    {
+      "width": 1280,
+      "accessibleNames": true,
+      "selectionStates": true,
+      "fieldErrors": true,
+      "modalLiveRegions": true,
+      "keyboardTrap": true,
+      "focusReturn": true,
+      "cssZoomSimulation": 200,
+      "pageErrors": []
+    }
+  ],
+  "limitations": [
+    "CSS zoom simulation only; native browser zoom unverified",
+    "VoiceOver/NVDA and physical browsers not tested",
+    "Not full WCAG acceptance"
+  ]
+}

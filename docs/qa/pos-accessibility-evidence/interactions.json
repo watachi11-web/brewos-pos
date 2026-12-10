@@ -1,0 +1,9 @@
+{
+  "synthetic": true,
+  "results": [
+    "required modifiers; separate variants; Enter does not pay; focus restored",
+    "discount 110 minus 10 percent = 99; note Escape/save",
+    "insufficient cash no POST; definite failure retains cart",
+    "lost response survives reload and second tab; unverified recovery no resend; verified recovery same receipt"
+  ]
+}
