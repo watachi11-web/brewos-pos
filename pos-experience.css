@@ -11,7 +11,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .mc-name-th{font-size:12px;color:#526C5C}.mc-price{font-size:18px;font-variant-numeric:tabular-nums}
 .menu-grid{gap:12px;grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}
 .lp-btn,.cs-btn,.modal-btn,.disc-type-btn{min-height:44px}.cs-btn{min-width:44px}
-.ci-name{font-size:14px}.ci-mod,.ci-price{font-size:12px}.ci-total{font-variant-numeric:tabular-nums}
+.ci-name{font-size:14px;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}.ci-mod,.ci-price{font-size:12px}.ci-total{font-variant-numeric:tabular-nums}
 .modal{max-height:90dvh;overflow-y:auto}.modal-inp{font-size:16px;min-height:44px}
 @media(max-width:767px){
  html,body{height:auto;overflow:auto;min-height:100%}
@@ -29,3 +29,5 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
  body:has(.modal-bg.open) #mobileCartSummary,body:has(input:focus,textarea:focus,select:focus) #mobileCartSummary{display:none}
 }
 .modal-x{min-width:44px;min-height:44px}.mod-opt{min-height:44px}
+
+@media(max-width:767px){.ci{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px}.ci-right{grid-column:2;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}.ci-mod{white-space:normal;overflow-wrap:anywhere}}
