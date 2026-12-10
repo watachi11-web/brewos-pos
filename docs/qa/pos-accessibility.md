@@ -12,7 +12,7 @@ Payment codes, calculation, validation decisions, API, backend and sale controll
 - Chrome synthetic browser checks passed at 320/390/1280px: accessible names; initial/payment click/F6 selection; dynamic percent/baht label; required modifiers and cash/discount error associations; modal alert outside inert; input focus preserved; Tab/Shift+Tab traps and Escape; product-button focus return; zero page JS errors. No production traffic or sales.
 - Existing synthetic sale-controller interaction runner passed: modifiers, discount/note, insufficient cash, definite rejection, lost response, reload, second tab, and verified retry with the same receipt ID. See interactions.json.
 - JavaScript parsed and git diff checked.
-- Screenshots are **CSS zoom 200% layout simulations**, not native browser-zoom/device/assistive-technology certification. The 390px screenshot was visually inspected: content remains readable with substantial vertical growth; category/action rows still require scrolling. No full zoom acceptance is claimed.
+- Screenshots are **CSS zoom 200% layout simulations**, not native browser-zoom/device/assistive-technology certification. The updated 390px screenshot was visually inspected: products reflow into one readable column and all four action buttons fit in two rows. Assertions at 320/390px verify button bounds, no button content clipping, minimum available card width, and opening/escaping Other with focus restored. At 320px actions stack vertically. Desktop 1280px zoom is a capture only (zoomReflow: null), not an asserted zoom pass. No full zoom acceptance is claimed.
 
 ## Reproduce
 
@@ -31,3 +31,7 @@ Set PLAYWRIGHT_MODULE to an absolute Playwright module path if not installed in 
 VoiceOver/NVDA, native browser zoom, physical Safari/Firefox on this new revision, and full WCAG/ledger acceptance remain unverified. Prior owner-reported Safari/Firefox pass must not be assigned to this new revision.
 
 The 1280px screenshot remains local because GitHub blob upload returned an internal error; 320/390px screenshots are included in the PR.
+
+## Design follow-up: zoom reflow
+
+Addressed review comment 7591739315 with available-width CSS grids for actions and mobile product cards. At 200% CSS zoom: cards measure 246px at a 320px viewport and 316px at 390px, replacing narrow columns; all action bounds remain inside the viewport. Existing semantic/keyboard checks and 36 regressions rerun successfully. Native browser zoom, full-page reflow, overlays and AT remain outside this limited result.

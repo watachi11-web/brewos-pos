@@ -37,8 +37,24 @@ for(const width of [320,390,1280]){
  await p.keyboard.press('Escape');assert.equal(await p.locator('.modal-bg.open').count(),0);assert.equal(await p.evaluate(()=>!!document.activeElement.closest('[inert]')),false);
  }
  // CSS zoom is a layout stress simulation, not physical Safari/Firefox/browser zoom certification.
- await p.evaluate(()=>document.documentElement.style.zoom='2');await p.screenshot({path:path.join(out,'css-zoom-200-'+width+'.png'),fullPage:true});
- assert.deepEqual(errors,[]);results.push({width,accessibleNames:true,selectionStates:true,fieldErrors:true,modalLiveRegions:true,keyboardTrap:true,focusReturn:true,cssZoomSimulation:200,pageErrors:errors});await p.close();
+ await p.evaluate(()=>document.documentElement.style.zoom='2');
+ let zoomReflow=null;
+ if(width<=390){
+   zoomReflow=await p.evaluate(()=>{
+     const panel=document.querySelector('.cp').getBoundingClientRect();
+     const buttons=[...document.querySelectorAll('.sc-btn')].map(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,clipped:e.scrollWidth>e.clientWidth+1};});
+     const cards=[...document.querySelectorAll('.mc')].map(e=>e.getBoundingClientRect().width);
+     const grid=document.querySelector('.menu-grid'),style=getComputedStyle(grid);const availableCardWidth=(grid.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight))*2;
+     return {panel:{left:panel.left,right:panel.right},buttons,cards,availableCardWidth,viewport:innerWidth};
+   });
+   assert(zoomReflow.buttons.every(r=>r.left>=zoomReflow.panel.left-1&&r.right<=zoomReflow.panel.right+1&&!r.clipped),'zoomed action buttons must fit panel');
+   assert(zoomReflow.buttons.every(r=>r.right<=width+1),'zoomed actions must fit viewport');
+   assert(zoomReflow.cards.every(w=>w>=Math.min(260,zoomReflow.availableCardWidth)-1),'zoomed cards must reflow instead of becoming narrow columns');
+   await p.locator('.sc-btn').last().click();await p.locator('#otherModal.open').waitFor();await p.keyboard.press('Escape');
+   assert.equal(await p.locator('.sc-btn').last().evaluate(e=>e===document.activeElement),true);
+ }
+ await p.waitForTimeout(2300);await p.screenshot({path:path.join(out,'css-zoom-200-'+width+'.png'),fullPage:true});
+ assert.deepEqual(errors,[]);results.push({width,accessibleNames:true,selectionStates:true,fieldErrors:true,modalLiveRegions:true,keyboardTrap:true,focusReturn:true,cssZoomSimulation:200,zoomReflow,pageErrors:errors});await p.close();
 }
 fs.writeFileSync(path.join(out,'result.json'),JSON.stringify({synthetic:true,noLiveSales:true,results,limitations:['CSS zoom simulation only; native browser zoom unverified','VoiceOver/NVDA and physical browsers not tested','Not full WCAG acceptance']},null,2));console.log('Accessibility checks passed at 320, 390, 1280px');
 }finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -36,3 +36,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 label.modal-lbl,label.rp-recv-lbl{display:block}
 [aria-invalid="true"]{outline:2px solid #b42318;outline-offset:2px}
+
+/* Reflow to the available panel width, including text/zoom enlargement. */
+.sc-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,64px),1fr))}
+.sc-btn{min-width:0;min-height:44px;overflow-wrap:anywhere}
+@media(max-width:767px){
+ .menu-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))}
+}

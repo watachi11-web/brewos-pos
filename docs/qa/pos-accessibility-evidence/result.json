@@ -11,6 +11,44 @@
       "keyboardTrap": true,
       "focusReturn": true,
       "cssZoomSimulation": 200,
+      "zoomReflow": {
+        "panel": {
+          "left": 0,
+          "right": 320
+        },
+        "buttons": [
+          {
+            "left": 32,
+            "right": 288,
+            "width": 256,
+            "clipped": false
+          },
+          {
+            "left": 32,
+            "right": 288,
+            "width": 256,
+            "clipped": false
+          },
+          {
+            "left": 32,
+            "right": 288,
+            "width": 256,
+            "clipped": false
+          },
+          {
+            "left": 32,
+            "right": 288,
+            "width": 256,
+            "clipped": false
+          }
+        ],
+        "cards": [
+          246,
+          246
+        ],
+        "availableCardWidth": 246,
+        "viewport": 320
+      },
       "pageErrors": []
     },
     {
@@ -22,6 +60,44 @@
       "keyboardTrap": true,
       "focusReturn": true,
       "cssZoomSimulation": 200,
+      "zoomReflow": {
+        "panel": {
+          "left": 0,
+          "right": 390
+        },
+        "buttons": [
+          {
+            "left": 32,
+            "right": 187,
+            "width": 155,
+            "clipped": false
+          },
+          {
+            "left": 203,
+            "right": 358,
+            "width": 155,
+            "clipped": false
+          },
+          {
+            "left": 32,
+            "right": 187,
+            "width": 155,
+            "clipped": false
+          },
+          {
+            "left": 203,
+            "right": 358,
+            "width": 155,
+            "clipped": false
+          }
+        ],
+        "cards": [
+          316,
+          316
+        ],
+        "availableCardWidth": 316,
+        "viewport": 390
+      },
       "pageErrors": []
     },
     {
@@ -33,6 +109,7 @@
       "keyboardTrap": true,
       "focusReturn": true,
       "cssZoomSimulation": 200,
+      "zoomReflow": null,
       "pageErrors": []
     }
   ],
