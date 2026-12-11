@@ -1,0 +1,30 @@
+/* BrewOS visual system v1 — opt-in scope, no global reset */
+.brew-ds{--forest:#203B2D;--cream:#F3E8D5;--sage:#A7BDAF;--accent:#DF803E;--surface:#FAF9F6;--ink:#203B2D;--muted:#526C5C;--line:#D9DED7;--success:#166534;--danger:#991B1B;--warning:#854D0E;--info:#1D4F91;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px;--r1:8px;--r2:12px;--r3:16px;font:400 14px/1.55 system-ui,"Noto Sans Thai",Tahoma,sans-serif;color:var(--ink);background:var(--surface)}
+.brew-ds *{box-sizing:border-box}
+.brew-ds .ds-h1{font-size:28px;line-height:1.25;font-weight:700;margin:0 0 16px}
+.brew-ds .ds-h2{font-size:20px;line-height:1.4;font-weight:650;margin:0 0 12px}
+.brew-ds .ds-caption{font-size:12px;color:var(--muted)}
+.brew-ds .ds-number{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.brew-ds .ds-card{background:white;border:1px solid var(--line);border-radius:var(--r3);padding:var(--s4);min-width:0}
+.brew-ds .ds-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.brew-ds .ds-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.brew-ds .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:var(--r1);border:1px solid var(--forest);font:600 14px/1.4 inherit;font-family:inherit;font-weight:600;background:var(--forest);color:white;cursor:pointer}
+.brew-ds .ds-btn.secondary{background:white;color:var(--forest)}
+.brew-ds .ds-btn.danger{background:var(--danger);border-color:var(--danger)}
+.brew-ds .ds-btn:hover:not(:disabled){filter:brightness(.92)}
+.brew-ds .ds-btn:disabled{opacity:.5;cursor:not-allowed}
+.brew-ds :is(button,input,select,a):focus-visible{outline:2px solid var(--forest);outline-offset:3px}
+.brew-ds .ds-field{display:grid;gap:6px;font-weight:600}
+.brew-ds .ds-input{width:100%;min-height:44px;border:1px solid #87988C;border-radius:var(--r1);padding:10px 12px;background:white;color:var(--ink);font:inherit;font-weight:400}
+.brew-ds .ds-input[aria-invalid=true]{border-color:var(--danger)}
+.brew-ds .ds-error{color:var(--danger);font-size:12px}
+.brew-ds .ds-chip{display:inline-flex;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#E8EFE9;color:var(--success)}
+.brew-ds .ds-chip.warning{background:#FEF3C7;color:var(--warning)}
+.brew-ds .ds-chip.danger{background:#FEE2E2;color:var(--danger)}
+.brew-ds .ds-chip.info{background:#DBEAFE;color:var(--info)}
+.brew-ds .ds-table-wrap{overflow-x:auto}
+.brew-ds .ds-table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+.brew-ds .ds-table th,.brew-ds .ds-table td{padding:12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.brew-ds .ds-table th{background:#F0F3EF;color:var(--muted);font-size:12px}
+.brew-ds .ds-table .num{text-align:right}
+@media(max-width:600px){.brew-ds .ds-h1{font-size:24px}.brew-ds .ds-card{padding:12px}}
