@@ -47,7 +47,121 @@
           246
         ],
         "availableCardWidth": 246,
-        "viewport": 320
+        "viewport": 320,
+        "quantity": [
+          {
+            "variant": "ซอสปกติ",
+            "containers": [
+              {
+                "left": 30,
+                "right": 290,
+                "top": 356.78125,
+                "bottom": 495.78125,
+                "width": 260,
+                "height": 139
+              },
+              {
+                "left": 66,
+                "right": 290,
+                "top": 403.78125,
+                "bottom": 495.78125,
+                "width": 224,
+                "height": 92
+              }
+            ],
+            "controls": [
+              {
+                "left": 68,
+                "right": 156,
+                "top": 405.78125,
+                "bottom": 493.78125,
+                "width": 88,
+                "height": 88,
+                "text": "−",
+                "hit": true,
+                "fits": true
+              },
+              {
+                "left": 156,
+                "right": 200,
+                "top": 436.78125,
+                "bottom": 462.78125,
+                "width": 44,
+                "height": 26,
+                "text": "2",
+                "hit": true,
+                "fits": true
+              },
+              {
+                "left": 200,
+                "right": 288,
+                "top": 405.78125,
+                "bottom": 493.78125,
+                "width": 88,
+                "height": 88,
+                "text": "+",
+                "hit": true,
+                "fits": true
+              }
+            ]
+          },
+          {
+            "variant": "เพิ่มซอสพิเศษ",
+            "containers": [
+              {
+                "left": 30,
+                "right": 290,
+                "top": 356.78125,
+                "bottom": 495.78125,
+                "width": 260,
+                "height": 139
+              },
+              {
+                "left": 66,
+                "right": 290,
+                "top": 403.78125,
+                "bottom": 495.78125,
+                "width": 224,
+                "height": 92
+              }
+            ],
+            "controls": [
+              {
+                "left": 68,
+                "right": 156,
+                "top": 405.78125,
+                "bottom": 493.78125,
+                "width": 88,
+                "height": 88,
+                "text": "−",
+                "hit": true,
+                "fits": true
+              },
+              {
+                "left": 156,
+                "right": 200,
+                "top": 436.78125,
+                "bottom": 462.78125,
+                "width": 44,
+                "height": 26,
+                "text": "2",
+                "hit": true,
+                "fits": true
+              },
+              {
+                "left": 200,
+                "right": 288,
+                "top": 405.78125,
+                "bottom": 493.78125,
+                "width": 88,
+                "height": 88,
+                "text": "+",
+                "hit": true,
+                "fits": true
+              }
+            ]
+          }
+        ]
       },
       "pageErrors": []
     },
@@ -96,7 +210,121 @@
           316
         ],
         "availableCardWidth": 316,
-        "viewport": 390
+        "viewport": 390,
+        "quantity": [
+          {
+            "variant": "ซอสปกติ",
+            "containers": [
+              {
+                "left": 30,
+                "right": 360,
+                "top": 403.78125,
+                "bottom": 495.78125,
+                "width": 330,
+                "height": 92
+              },
+              {
+                "left": 136,
+                "right": 360,
+                "top": 403.78125,
+                "bottom": 495.78125,
+                "width": 224,
+                "height": 92
+              }
+            ],
+            "controls": [
+              {
+                "left": 138,
+                "right": 226,
+                "top": 405.78125,
+                "bottom": 493.78125,
+                "width": 88,
+                "height": 88,
+                "text": "−",
+                "hit": true,
+                "fits": true
+              },
+              {
+                "left": 226,
+                "right": 270,
+                "top": 436.78125,
+                "bottom": 462.78125,
+                "width": 44,
+                "height": 26,
+                "text": "2",
+                "hit": true,
+                "fits": true
+              },
+              {
+                "left": 270,
+                "right": 358,
+                "top": 405.78125,
+                "bottom": 493.78125,
+                "width": 88,
+                "height": 88,
+                "text": "+",
+                "hit": true,
+                "fits": true
+              }
+            ]
+          },
+          {
+            "variant": "เพิ่มซอสพิเศษ",
+            "containers": [
+              {
+                "left": 30,
+                "right": 360,
+                "top": 403.78125,
+                "bottom": 495.78125,
+                "width": 330,
+                "height": 92
+              },
+              {
+                "left": 136,
+                "right": 360,
+                "top": 403.78125,
+                "bottom": 495.78125,
+                "width": 224,
+                "height": 92
+              }
+            ],
+            "controls": [
+              {
+                "left": 138,
+                "right": 226,
+                "top": 405.78125,
+                "bottom": 493.78125,
+                "width": 88,
+                "height": 88,
+                "text": "−",
+                "hit": true,
+                "fits": true
+              },
+              {
+                "left": 226,
+                "right": 270,
+                "top": 436.78125,
+                "bottom": 462.78125,
+                "width": 44,
+                "height": 26,
+                "text": "2",
+                "hit": true,
+                "fits": true
+              },
+              {
+                "left": 270,
+                "right": 358,
+                "top": 405.78125,
+                "bottom": 493.78125,
+                "width": 88,
+                "height": 88,
+                "text": "+",
+                "hit": true,
+                "fits": true
+              }
+            ]
+          }
+        ]
       },
       "pageErrors": []
     },

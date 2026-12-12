@@ -36,6 +36,12 @@ for(const width of [320,390,1280]){
  await p.keyboard.press('Tab');assert.equal(await controls.first().evaluate(e=>e===document.activeElement),true);
  await p.keyboard.press('Escape');assert.equal(await p.locator('.modal-bg.open').count(),0);assert.equal(await p.evaluate(()=>!!document.activeElement.closest('[inert]')),false);
  }
+ if(width<=390){
+   await p.locator('.mc').first().click();
+   await p.locator('#modifierModal input[value="extra"]').check();
+   await p.locator('#modifierModal .mbtn-orange').click();
+   assert.deepEqual(await p.locator('.cs-val').allTextContents(),['1','1']);
+ }
  // CSS zoom is a layout stress simulation, not physical Safari/Firefox/browser zoom certification.
  await p.evaluate(()=>document.documentElement.style.zoom='2');
  let zoomReflow=null;
@@ -52,6 +58,45 @@ for(const width of [320,390,1280]){
    assert(zoomReflow.cards.every(w=>w>=Math.min(260,zoomReflow.availableCardWidth)-1),'zoomed cards must reflow instead of becoming narrow columns');
    await p.locator('.sc-btn').last().click();await p.locator('#otherModal.open').waitFor();await p.keyboard.press('Escape');
    assert.equal(await p.locator('.sc-btn').last().evaluate(e=>e===document.activeElement),true);
+
+   await p.locator('#toastEl.show').waitFor({state:'hidden'});
+   zoomReflow.quantity=[];
+   const rows=p.locator('.ci');
+   for(const index of [0,1]){
+     const row=rows.nth(index);
+     const variant=index?'เพิ่มซอสพิเศษ':'ซอสปกติ';
+     const plus=row.getByRole('button',{name:new RegExp('^เพิ่มจำนวน.*'+variant)});
+     const minus=row.getByRole('button',{name:new RegExp('^ลดจำนวน.*'+variant)});
+     await plus.focus();
+     await plus.press('Enter');
+     assert.deepEqual(await p.locator('.cs-val').allTextContents(),index?['1','2']:['2','1']);
+     await row.locator('.ci-stepper').evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+     const metrics=await row.evaluate(el=>{
+       const bounds=e=>{
+         const {left,right,top,bottom,width,height}=e.getBoundingClientRect();
+         return {left,right,top,bottom,width,height};
+       };
+       const containers=['.ci-right','.ci-stepper'].map(sel=>bounds(el.querySelector(sel)));
+       const controls=[...el.querySelectorAll('.cs-btn,.cs-val')].map(e=>{
+         const r=bounds(e);
+         const hit=document.elementFromPoint((r.left+r.right)/2,(r.top+r.bottom)/2);
+         return {...r,text:e.textContent.trim(),hit:e.contains(hit),fits:e.scrollWidth<=e.clientWidth+1&&e.scrollHeight<=e.clientHeight+1};
+       });
+       return {containers,controls};
+     });
+     assert.deepEqual(metrics.controls.map(c=>c.text),['−','2','+']);
+     for(const c of metrics.controls){
+       assert(c.width>0&&c.height>0&&c.hit&&c.fits,JSON.stringify(c));
+       assert(c.left>=0&&c.right<=width&&c.top>=0&&c.bottom<=900,JSON.stringify(c));
+       for(const box of metrics.containers)assert(c.left>=box.left&&c.right<=box.right&&c.top>=box.top&&c.bottom<=box.bottom,JSON.stringify(metrics));
+       if(c.text!=='2')assert(c.width>=88&&c.height>=88);
+     }
+     zoomReflow.quantity.push({variant,...metrics});
+     if(index===1)await p.screenshot({path:path.join(out,'cart-zoom-200-'+width+'.png')});
+     await minus.press('Space');
+     assert.deepEqual(await p.locator('.cs-val').allTextContents(),['1','1']);
+     assert(await minus.evaluate(e=>e===document.activeElement));
+   }
  }
  await p.waitForTimeout(2300);await p.screenshot({path:path.join(out,'css-zoom-200-'+width+'.png'),fullPage:true});
  assert.deepEqual(errors,[]);results.push({width,accessibleNames:true,selectionStates:true,fieldErrors:true,modalLiveRegions:true,keyboardTrap:true,focusReturn:true,cssZoomSimulation:200,zoomReflow,pageErrors:errors});await p.close();

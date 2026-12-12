@@ -35,3 +35,11 @@ The 1280px screenshot remains local because GitHub blob upload returned an inter
 ## Design follow-up: zoom reflow
 
 Addressed review comment 7591739315 with available-width CSS grids for actions and mobile product cards. At 200% CSS zoom: cards measure 246px at a 320px viewport and 316px at 390px, replacing narrow columns; all action bounds remain inside the viewport. Existing semantic/keyboard checks and 36 regressions rerun successfully. Native browser zoom, full-page reflow, overlays and AT remain outside this limited result.
+
+## Cart quantity follow-up, 12 December 2026
+
+The mobile price and stepper now share the full row and wrap when needed. The keyboard outline stays inside each button. Chrome CSS zoom 200% was checked with two variants of the same product. The runner centers each stepper, verifies both buttons and the count are within the viewport, row and stepper, checks center hit targets and button size (at least 44 CSS px before zoom), then confirms Enter increments and Space decrements only the selected variant. Both widths passed. Normal zoom cart checks also passed at both widths. The underlying sale and payment code did not change.
+
+[320px cart](pos-accessibility-evidence/cart-zoom-200-320.png) · [390px cart](pos-accessibility-evidence/cart-zoom-200-390.png) · [Measured bounds](pos-accessibility-evidence/result.json)
+
+These viewport captures show the second variant after increment. The fixed summary partially covers lower actions at this scroll position. Reachability across all scroll positions, native browser zoom and assistive technology remain unverified.
