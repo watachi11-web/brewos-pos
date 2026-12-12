@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BrewOS • รับชำระเงินจำลอง</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#143d2b;background:#faf6ee;font:17px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{background:#143d2b;color:#f7e9d6;padding:18px max(5%,(100% - 1000px)/2)}header b{font-size:23px}small,summary{font-size:15px}main{max-width:1040px;margin:4vh auto;padding:16px;display:grid;grid-template-columns:2fr 3fr;gap:22px;align-items:start}section,article{background:white;border:1px solid #dedfd6;border-radius:22px;padding:clamp(16px,3vw,32px);min-width:0;overflow-wrap:anywhere}article{background:#fffdf8;border-top:5px solid #f26c21}h1,h2,p{margin:0 0 14px}h1,h2{font-size:23px}hr{border:0;border-top:1px dashed #b6c1b6;margin:20px 0}.muted,small{color:#53685e}header small{color:inherit}.amount{font-size:clamp(30px,5vw,44px);letter-spacing:-1px}.total{background:#143d2b;color:white;padding:16px;border-radius:16px;margin-bottom:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,100px),1fr));gap:9px;margin:12px 0 20px}button,input,select{font:inherit;color:inherit;border-radius:12px;border:1px solid #aab9ad;background:white;min-height:48px;padding:9px;min-width:0;max-width:100%}button,summary,select{cursor:pointer}button:hover{background:#f7e9d6}button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #143d2b;background:#e7f1e7;font-weight:700}svg{display:block;margin:0 auto 6px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}input[type=number]{width:100%;font-size:28px;text-align:right;padding:10px 16px;margin-top:6px}input[type=checkbox]{width:23px;min-height:23px;vertical-align:middle;accent-color:#143d2b}.change{padding:12px 16px;border-radius:13px;background:#f7e9d6;margin-bottom:16px}.change b{font-size:26px}.primary{width:100%;background:#143d2b;color:white;font-weight:bold;min-height:58px}.primary:hover{background:#25543f}:focus-visible{outline:3px solid #93400b;outline-offset:3px}details{margin-top:24px;color:#53685e}select{margin-top:10px}.error{color:#982d15;font-weight:600}[hidden]{display:none!important}#done{grid-column:1/-1;width:min(100%,520px);margin:auto}#slip{padding:18px 0}#slip small{display:block}button:disabled{opacity:.65;cursor:wait}
+@media(max-width:780px){main{grid-template-columns:1fr;margin:0 auto;gap:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}hr{margin:10px 0}article p{margin-bottom:5px}}
+@media print{header,#done>*:not(#slip),#review,#pay{display:none}main,#done{display:block;margin:0;padding:0;border:0;color:black}body{background:white}}
+</style>
+<header><b>BrewOS</b><small>ต้นแบบ • ไม่มีการรับเงินจริง</small></header>
+<main>
+<article id="review"><h2>สรุปรายการ</h2><div id="items">
+<div class="row"><b>แซนด์วิชไก่ × 1</b><span>฿85</span></div><p class="muted">ขนมปังโฮลวีต · เพิ่มซอส</p>
+<div class="row"><b>ลาเต้เย็น × 2</b><span>฿140</span></div><p class="muted">นมโอ๊ต · หวานน้อย</p><hr>
+<div class="row">รวม 3 ชิ้น<span>฿225</span></div><div class="row">ส่วนลด<span>−฿15</span></div></div>
+<hr><div class="row">ยอดสุทธิ<b>฿210</b></div></article>
+<section id="pay"><h1 tabindex="-1" id="heading">รับชำระเงิน</h1><div class="row total">ยอดที่ต้องรับ<b class="amount">฿210.00</b></div>
+<div id="methods" class="grid" role="group" aria-label="วิธีชำระเงิน"></div>
+<div id="cash"><label for="recv">รับเงิน (บาท)</label><input type="number" min="0" step="1" inputmode="numeric" id="recv" aria-describedby="hint error" placeholder="0">
+<div class="grid" id="quick"><button value="210">พอดี</button><button value="300">฿300</button><button value="500">฿500</button><button value="1000">฿1,000</button></div>
+<div class="row change" id="hint" role="status"></div></div>
+<div hidden id="digital" class="change"><p id="promptText"></p><label><input type="checkbox" id="verified" aria-describedby="error"> ตรวจสอบยอด ฿210 แล้ว</label></div>
+<p role="alert" id="error" class="error"></p>
+<button id="submit" class="primary">ยืนยันรับเงิน ฿210</button>
+<details><summary>จำลองผลการบันทึก</summary><select aria-label="ผลการบันทึก" id="result"><option>สำเร็จ</option><option>บันทึกไม่สำเร็จ</option><option>ยังไม่ทราบผล</option></select></details></section>
+<section id="done" hidden><h1 tabindex="-1" id="status"></h1><div id="slip"></div><button class="primary" id="next"></button><p></p><button id="print">พิมพ์ใบเสร็จตัวอย่าง</button></section>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const labels=['เงินสด','QR Code','บัตรเครดิต','โอนเงิน']
+const icons=['M2 5h20v14H2z M6 9v2m12 2v2 M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h3v3h4v4m-7 0h2m5-7v1','M2 5h20v14H2z M2 10h20 M6 15h4','M3 7h18l-4-4 M21 17H3l4 4']
+let method=0,pending=false
+const money=n=>'฿'+n.toLocaleString('en-US',{minimumFractionDigits:2})
+function update(){
+ const n=Number($('recv').value)
+ $('error').textContent=''
+ $('recv').removeAttribute('aria-invalid')
+ $('verified').removeAttribute('aria-invalid')
+ $('hint').innerHTML=(n<210?'ยังขาด':'เงินทอน')+'<b>'+money(Math.abs(n-210))+'</b>'
+}
+function choose(i){
+ method=i
+ Array.from($('methods').children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))
+ $('cash').hidden=i!==0
+ $('digital').hidden=i===0
+ $('verified').checked=false
+ $('promptText').textContent=['','ให้ลูกค้าสแกน QR ของร้าน แล้วตรวจยอดเข้าในแอปร้าน','ตรวจผลอนุมัติที่เครื่องรับบัตร','ตรวจยอดโอนเข้าในบัญชีร้าน'][i]
+ update()
+}
+labels.forEach((name,i)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[i]+'"/></svg>'+name
+ b.onclick=()=>choose(i)
+ $('methods').append(b)
+})
+choose(0)
+$('recv').oninput=update
+$('verified').onchange=update
+$('quick').onclick=e=>{if(e.target.value){$('recv').value=e.target.value;update()}}
+function show(wait){
+ pending=wait
+ $('pay').hidden=$('review').hidden=true
+ $('done').hidden=false
+ $('print').hidden=wait
+ $('status').textContent=wait?'รอตรวจสอบบิลเดิม':'บันทึกการขายสำเร็จ'
+ $('next').textContent=wait?'ตรวจผลบิลเดิม (จำลอง)':'เริ่มบิลตัวอย่างใหม่'
+ $('slip').innerHTML='<small>BrewOS · ตัวอย่างเท่านั้น · DEMO-001</small><hr>'+(wait?'ยังไม่ทราบผลการบันทึก ห้ามรับเงินหรือบันทึกซ้ำ':$('items').innerHTML)+'<hr><div class="row">'+labels[method]+'<b>฿210.00</b></div>'
+ if(!method&&!wait)$('slip').innerHTML+='<div class="row">รับเงิน<b>'+money(+$('recv').value)+'</b></div><div class="row change">เงินทอน<b>'+money(+$('recv').value-210)+'</b></div>'
+ $('status').focus()
+}
+$('submit').onclick=()=>{
+ const field=method?$('verified'):$('recv')
+ if(method?!field.checked:(!field.validity.valid||Number(field.value)<210)){
+   field.setAttribute('aria-invalid','true')
+   $('error').textContent=method?'กรุณาตรวจสอบยอดก่อนยืนยัน':'กรอกเงินบาทเต็มจำนวนอย่างน้อย 210 บาท'
+   field.focus()
+   return
+ }
+ if($('result').selectedIndex===1){
+   $('error').textContent='บันทึกไม่สำเร็จ รายการยังอยู่ ตรวจสอบก่อนลองอีกครั้ง'
+   return
+ }
+ show($('result').selectedIndex===2)
+}
+$('next').onclick=()=>{
+ if(pending)return show(false)
+ $('done').hidden=true
+ $('pay').hidden=$('review').hidden=false
+ $('recv').value=''
+ $('result').selectedIndex=0
+ choose(0)
+ $('heading').focus()
+}
+$('print').onclick=()=>window.print()
+</script></html>
