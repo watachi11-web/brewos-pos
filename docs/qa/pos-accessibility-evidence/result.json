@@ -1,0 +1,349 @@
+{
+  "synthetic": true,
+  "noLiveSales": true,
+  "results": [
+    {
+      "width": 320,
+      "accessibleNames": true,
+      "selectionStates": true,
+      "fieldErrors": true,
+      "modalLiveRegions": true,
+      "keyboardTrap": true,
+      "focusReturn": true,
+      "cssZoomSimulation": 200,
+      "zoomReflow": {
+        "panel": {
+          "left": 0,
+          "right": 320
+        },
+        "buttons": [
+          {
+            "left": 32,
+            "right": 288,
+            "width": 256,
+            "clipped": false
+          },
+          {
+            "left": 32,
+            "right": 288,
+            "width": 256,
+            "clipped": false
+          },
+          {
+            "left": 32,
+            "right": 288,
+            "width": 256,
+            "clipped": false
+          },
+          {
+            "left": 32,
+            "right": 288,
+            "width": 256,
+            "clipped": false
+          }
+        ],
+        "cards": [
+          246,
+          246
+        ],
+        "availableCardWidth": 246,
+        "viewport": 320,
+        "quantity": [
+          {
+            "variant": "ซอสปกติ",
+            "containers": [
+              {
+                "left": 30,
+                "right": 290,
+                "top": 356.78125,
+                "bottom": 495.78125,
+                "width": 260,
+                "height": 139
+              },
+              {
+                "left": 66,
+                "right": 290,
+                "top": 403.78125,
+                "bottom": 495.78125,
+                "width": 224,
+                "height": 92
+              }
+            ],
+            "controls": [
+              {
+                "left": 68,
+                "right": 156,
+                "top": 405.78125,
+                "bottom": 493.78125,
+                "width": 88,
+                "height": 88,
+                "text": "−",
+                "hit": true,
+                "fits": true
+              },
+              {
+                "left": 156,
+                "right": 200,
+                "top": 436.78125,
+                "bottom": 462.78125,
+                "width": 44,
+                "height": 26,
+                "text": "2",
+                "hit": true,
+                "fits": true
+              },
+              {
+                "left": 200,
+                "right": 288,
+                "top": 405.78125,
+                "bottom": 493.78125,
+                "width": 88,
+                "height": 88,
+                "text": "+",
+                "hit": true,
+                "fits": true
+              }
+            ]
+          },
+          {
+            "variant": "เพิ่มซอสพิเศษ",
+            "containers": [
+              {
+                "left": 30,
+                "right": 290,
+                "top": 356.78125,
+                "bottom": 495.78125,
+                "width": 260,
+                "height": 139
+              },
+              {
+                "left": 66,
+                "right": 290,
+                "top": 403.78125,
+                "bottom": 495.78125,
+                "width": 224,
+                "height": 92
+              }
+            ],
+            "controls": [
+              {
+                "left": 68,
+                "right": 156,
+                "top": 405.78125,
+                "bottom": 493.78125,
+                "width": 88,
+                "height": 88,
+                "text": "−",
+                "hit": true,
+                "fits": true
+              },
+              {
+                "left": 156,
+                "right": 200,
+                "top": 436.78125,
+                "bottom": 462.78125,
+                "width": 44,
+                "height": 26,
+                "text": "2",
+                "hit": true,
+                "fits": true
+              },
+              {
+                "left": 200,
+                "right": 288,
+                "top": 405.78125,
+                "bottom": 493.78125,
+                "width": 88,
+                "height": 88,
+                "text": "+",
+                "hit": true,
+                "fits": true
+              }
+            ]
+          }
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "accessibleNames": true,
+      "selectionStates": true,
+      "fieldErrors": true,
+      "modalLiveRegions": true,
+      "keyboardTrap": true,
+      "focusReturn": true,
+      "cssZoomSimulation": 200,
+      "zoomReflow": {
+        "panel": {
+          "left": 0,
+          "right": 390
+        },
+        "buttons": [
+          {
+            "left": 32,
+            "right": 187,
+            "width": 155,
+            "clipped": false
+          },
+          {
+            "left": 203,
+            "right": 358,
+            "width": 155,
+            "clipped": false
+          },
+          {
+            "left": 32,
+            "right": 187,
+            "width": 155,
+            "clipped": false
+          },
+          {
+            "left": 203,
+            "right": 358,
+            "width": 155,
+            "clipped": false
+          }
+        ],
+        "cards": [
+          316,
+          316
+        ],
+        "availableCardWidth": 316,
+        "viewport": 390,
+        "quantity": [
+          {
+            "variant": "ซอสปกติ",
+            "containers": [
+              {
+                "left": 30,
+                "right": 360,
+                "top": 403.78125,
+                "bottom": 495.78125,
+                "width": 330,
+                "height": 92
+              },
+              {
+                "left": 136,
+                "right": 360,
+                "top": 403.78125,
+                "bottom": 495.78125,
+                "width": 224,
+                "height": 92
+              }
+            ],
+            "controls": [
+              {
+                "left": 138,
+                "right": 226,
+                "top": 405.78125,
+                "bottom": 493.78125,
+                "width": 88,
+                "height": 88,
+                "text": "−",
+                "hit": true,
+                "fits": true
+              },
+              {
+                "left": 226,
+                "right": 270,
+                "top": 436.78125,
+                "bottom": 462.78125,
+                "width": 44,
+                "height": 26,
+                "text": "2",
+                "hit": true,
+                "fits": true
+              },
+              {
+                "left": 270,
+                "right": 358,
+                "top": 405.78125,
+                "bottom": 493.78125,
+                "width": 88,
+                "height": 88,
+                "text": "+",
+                "hit": true,
+                "fits": true
+              }
+            ]
+          },
+          {
+            "variant": "เพิ่มซอสพิเศษ",
+            "containers": [
+              {
+                "left": 30,
+                "right": 360,
+                "top": 403.78125,
+                "bottom": 495.78125,
+                "width": 330,
+                "height": 92
+              },
+              {
+                "left": 136,
+                "right": 360,
+                "top": 403.78125,
+                "bottom": 495.78125,
+                "width": 224,
+                "height": 92
+              }
+            ],
+            "controls": [
+              {
+                "left": 138,
+                "right": 226,
+                "top": 405.78125,
+                "bottom": 493.78125,
+                "width": 88,
+                "height": 88,
+                "text": "−",
+                "hit": true,
+                "fits": true
+              },
+              {
+                "left": 226,
+                "right": 270,
+                "top": 436.78125,
+                "bottom": 462.78125,
+                "width": 44,
+                "height": 26,
+                "text": "2",
+                "hit": true,
+                "fits": true
+              },
+              {
+                "left": 270,
+                "right": 358,
+                "top": 405.78125,
+                "bottom": 493.78125,
+                "width": 88,
+                "height": 88,
+                "text": "+",
+                "hit": true,
+                "fits": true
+              }
+            ]
+          }
+        ]
+      },
+      "pageErrors": []
+    },
+    {
+      "width": 1280,
+      "accessibleNames": true,
+      "selectionStates": true,
+      "fieldErrors": true,
+      "modalLiveRegions": true,
+      "keyboardTrap": true,
+      "focusReturn": true,
+      "cssZoomSimulation": 200,
+      "zoomReflow": null,
+      "pageErrors": []
+    }
+  ],
+  "limitations": [
+    "CSS zoom simulation only; native browser zoom unverified",
+    "VoiceOver/NVDA and physical browsers not tested",
+    "Not full WCAG acceptance"
+  ]
+}

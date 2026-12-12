@@ -242,7 +242,7 @@ button{cursor:pointer}
     <div class="lp-cust">
       <div style="position:relative;margin-bottom:6px;">
         <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px;pointer-events:none;">👤</span>
-        <input id="custNameInput" type="text" placeholder="ชื่อลูกค้า (ไม่บังคับ)"
+        <input id="custNameInput" aria-label="ชื่อลูกค้า (ไม่บังคับ)" type="text" placeholder="ชื่อลูกค้า (ไม่บังคับ)"
           style="width:100%;padding:7px 10px 7px 30px;border:1.5px solid var(--border);border-radius:9px;font-size:13px;font-family:'Sarabun',sans-serif;background:var(--bg);outline:none;color:var(--text);"
           onfocus="this.style.borderColor='var(--green)'" onblur="this.style.borderColor='var(--border)'">
       </div>
@@ -285,7 +285,7 @@ button{cursor:pointer}
       <!-- ปุ่มทั้งหมดถูกสร้างโดย buildCatBar() แทน -->
       <div class="cat-search">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" placeholder="ค้นหาเมนู..." oninput="filterSearch(this.value)">
+        <input type="text" aria-label="ค้นหาเมนู" placeholder="ค้นหาเมนู..." oninput="filterSearch(this.value)">
       </div>
     </div>
     <div id="menuRankingStatus" role="status" style="padding:8px 20px;font-size:12px">ลำดับเดิม · กำลังตรวจยอดขาย</div>
@@ -329,7 +329,7 @@ button{cursor:pointer}
         </div>
       </div>
       <div>
-        <div class="rp-recv-lbl">รับเงิน</div>
+        <label class="rp-recv-lbl" for="recvInput">รับเงิน (บาท)</label>
         <div class="rp-recv-wrap">
           <input class="rp-recv-input" type="number" id="recvInput" placeholder="0" oninput="calcChange()">
           <span class="rp-recv-unit">บาท</span>
@@ -346,19 +346,19 @@ button{cursor:pointer}
       <div>
         <div class="rp-pay-lbl">วิธีการชำระเงิน</div>
         <div class="pay-grid">
-          <button class="pay-btn active" onclick="setPay(this,'cash')">
+          <button class="pay-btn active" aria-pressed="true" onclick="setPay(this,'cash')">
             <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
             <span class="pay-btn-lbl">เงินสด</span><span class="pay-btn-key">F6</span>
           </button>
-          <button class="pay-btn" onclick="setPay(this,'qr')">
+          <button class="pay-btn" aria-pressed="false" onclick="setPay(this,'qr')">
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="5" height="5"/><rect x="16" y="3" width="5" height="5"/><rect x="3" y="16" width="5" height="5"/><path d="M21 16h-3v3m3 0v-3m-3 3h3M16 16h2M16 21h-3v-3m3 3v-3"/></svg>
             <span class="pay-btn-lbl">QR Code</span><span class="pay-btn-key">F7</span>
           </button>
-          <button class="pay-btn" onclick="setPay(this,'card')">
+          <button class="pay-btn" aria-pressed="false" onclick="setPay(this,'card')">
             <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
             <span class="pay-btn-lbl">บัตรเครดิต</span><span class="pay-btn-key">F8</span>
           </button>
-          <button class="pay-btn" onclick="setPay(this,'transfer')">
+          <button class="pay-btn" aria-pressed="false" onclick="setPay(this,'transfer')">
             <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
             <span class="pay-btn-lbl">โอนเงิน</span><span class="pay-btn-key">F9</span>
           </button>
@@ -381,14 +381,14 @@ button{cursor:pointer}
 <!-- MODAL: ส่วนลด -->
 <div class="modal-bg" id="discModal">
   <div class="modal modal-sm">
-    <div class="modal-head"><span class="modal-title">💝 ส่วนลด</span><button class="modal-x" onclick="cm('discModal')">✕</button></div>
+    <div class="modal-head"><span class="modal-title">💝 ส่วนลด</span><button class="modal-x" aria-label="ปิดหน้าต่างส่วนลด" onclick="cm('discModal')">✕</button></div>
     <div class="disc-type">
-      <button class="disc-type-btn active" id="dTypePct" onclick="setDT('pct')">ลด % (เปอร์เซ็นต์)</button>
-      <button class="disc-type-btn" id="dTypeAmt" onclick="setDT('amt')">ลด ฿ (บาท)</button>
+      <button class="disc-type-btn active" id="dTypePct" aria-pressed="true" onclick="setDT('pct')">ลด % (เปอร์เซ็นต์)</button>
+      <button class="disc-type-btn" id="dTypeAmt" aria-pressed="false" onclick="setDT('amt')">ลด ฿ (บาท)</button>
     </div>
-    <div class="modal-lbl" id="dInputLbl">ลดกี่ % ?</div>
+    <label class="modal-lbl" id="dInputLbl" for="discInput">ลดกี่ % ?</label>
     <input class="modal-inp" type="number" id="discInput" placeholder="เช่น 10" min="0">
-    <div class="modal-lbl">เหตุผล (optional)</div>
+    <label class="modal-lbl" for="discReason">เหตุผล (ไม่บังคับ)</label>
     <input class="modal-inp" type="text" id="discReason" placeholder="เช่น โปรโมชั่น, ลูกค้า VIP...">
     <div class="modal-row">
       <button class="modal-btn mbtn-cancel" onclick="clearDisc();cm('discModal')">ยกเลิกส่วนลด</button>
@@ -400,7 +400,7 @@ button{cursor:pointer}
 <!-- MODAL: หมายเหตุ -->
 <div class="modal-bg" id="modifierModal">
   <div class="modal">
-    <div class="modal-head"><span class="modal-title">🥗 เลือกตัวเลือก</span><button class="modal-x" onclick="cm('modifierModal')">✕</button></div>
+    <div class="modal-head"><span class="modal-title">🥗 เลือกตัวเลือก</span><button class="modal-x" aria-label="ปิดหน้าต่างตัวเลือกสินค้า" onclick="cm('modifierModal')">✕</button></div>
     <div class="mod-product" id="modifierProductName"></div>
     <div id="modifierBody"></div>
     <div class="modal-row">
@@ -412,8 +412,8 @@ button{cursor:pointer}
 
 <div class="modal-bg" id="noteModal">
   <div class="modal modal-sm">
-    <div class="modal-head"><span class="modal-title">📝 หมายเหตุ</span><button class="modal-x" onclick="cm('noteModal')">✕</button></div>
-    <textarea class="modal-inp" id="noteInput" rows="4" placeholder="เช่น ไม่ใส่น้ำตาล, แยกถุง..."></textarea>
+    <div class="modal-head"><span class="modal-title">📝 หมายเหตุ</span><button class="modal-x" aria-label="ปิดหน้าต่างหมายเหตุ" onclick="cm('noteModal')">✕</button></div>
+    <textarea class="modal-inp" id="noteInput" aria-label="หมายเหตุสำหรับออเดอร์" rows="4" placeholder="เช่น ไม่ใส่น้ำตาล, แยกถุง..."></textarea>
     <div class="modal-row">
       <button class="modal-btn mbtn-cancel" onclick="cm('noteModal')">ยกเลิก</button>
       <button class="modal-btn mbtn-ok" onclick="applyNote()">บันทึก</button>
@@ -424,8 +424,8 @@ button{cursor:pointer}
 <!-- MODAL: สมาชิก -->
 <div class="modal-bg" id="memberModal">
   <div class="modal">
-    <div class="modal-head"><span class="modal-title">👥 เลือกลูกค้า</span><button class="modal-x" onclick="cm('memberModal')">✕</button></div>
-    <input class="modal-inp" type="text" id="mSearch" placeholder="ค้นหาชื่อหรือเบอร์..." oninput="searchMember(this.value)">
+    <div class="modal-head"><span class="modal-title">👥 เลือกลูกค้า</span><button class="modal-x" aria-label="ปิดหน้าต่างเลือกลูกค้า" onclick="cm('memberModal')">✕</button></div>
+    <input class="modal-inp" type="text" id="mSearch" aria-label="ค้นหาสมาชิกด้วยชื่อหรือเบอร์โทร" placeholder="ค้นหาชื่อหรือเบอร์..." oninput="searchMember(this.value)">
     <button type="button" class="modal-btn mbtn-cancel" id="refreshMembers">รีเฟรชสมาชิก</button><span id="memberRefreshStatus" role="status"></span>
     <div id="mResults"></div>
     <div class="modal-row">
@@ -437,7 +437,7 @@ button{cursor:pointer}
 <!-- MODAL: อื่นๆ -->
 <div class="modal-bg" id="otherModal">
   <div class="modal modal-sm">
-    <div class="modal-head"><span class="modal-title">⚙️ อื่นๆ</span><button class="modal-x" onclick="cm('otherModal')">✕</button></div>
+    <div class="modal-head"><span class="modal-title">⚙️ อื่นๆ</span><button class="modal-x" aria-label="ปิดหน้าต่างอื่นๆ" onclick="cm('otherModal')">✕</button></div>
     <button class="other-item" onclick="voidOrder()">🚫 ยกเลิกบิล</button>
     <button class="other-item" onclick="reprintLast()">🖨️ พิมพ์ใบเสร็จซ้ำ</button>
     <button class="other-item" onclick="window.location.href='orders.html'">📋 ดูออเดอร์ทั้งหมด</button>
@@ -459,7 +459,9 @@ button{cursor:pointer}
   </div>
 </div>
 
-<div class="toast" id="toastEl"></div>
+<div class="toast" id="toastEl" aria-hidden="true"></div>
+<div class="sr-only" id="posStatus" role="status" aria-atomic="true"></div>
+<div class="sr-only" id="posAlert" role="alert" aria-atomic="true"></div>
 
 <button type="button" id="mobileCartSummary" onclick="focusPosCart()">ดูตะกร้า · <span id="mobileCartCount">0</span> ชิ้น · <span id="mobileCartTotal">฿0</span></button>
 <script src="ui-safe.js?v=1"></script>
@@ -700,7 +702,7 @@ function confirmModifiers() {
   const picks = [];
   for (const g of (menu.modifierGroups || [])) {
     const el = document.querySelector(`input[name="mod-${CSS.escape(g.group_id)}"]:checked`);
-    if (!el && g.required) { toast2('⚠️ กรุณาเลือก ' + g.name); return; }
+    if (!el && g.required) { fieldError([...document.querySelectorAll(`input[name="mod-${CSS.escape(g.group_id)}"]`)],'⚠️ กรุณาเลือก ' + g.name); return; }
     if (el) picks.push({ group_id:g.group_id, option_id:el.value });
   }
   addCartLine(menu, picks);
@@ -774,8 +776,8 @@ function renderCart() {
 
 // ── DISCOUNT ──
 function openDiscModal() { om('discModal'); document.getElementById('discInput').value = discValue||''; document.getElementById('discReason').value = discReasonTxt||''; }
-function setDT(t) { discType = t; document.getElementById('dTypePct').classList.toggle('active', t==='pct'); document.getElementById('dTypeAmt').classList.toggle('active', t==='amt'); document.getElementById('dInputLbl').textContent = t==='pct' ? 'ลดกี่ % ?' : 'ลดกี่บาท?'; }
-function applyDisc() { const v = parseFloat(document.getElementById('discInput').value)||0; if(v<0){toast2('⚠️ กรอกตัวเลขให้ถูกต้อง');return;} discValue=v; discReasonTxt=document.getElementById('discReason').value; cm('discModal'); renderCart(); toast2('💝 ส่วนลด '+(discType==='pct'?v+'%':'฿'+v)); }
+function setDT(t) { discType = t; document.getElementById('dTypePct').setAttribute('aria-pressed',String(t==='pct')); document.getElementById('dTypeAmt').setAttribute('aria-pressed',String(t==='amt')); document.getElementById('dTypePct').classList.toggle('active', t==='pct'); document.getElementById('dTypeAmt').classList.toggle('active', t==='amt'); document.getElementById('dInputLbl').textContent = t==='pct' ? 'ลดกี่ % ?' : 'ลดกี่บาท?'; }
+function applyDisc() { const v = parseFloat(document.getElementById('discInput').value)||0; if(v<0){fieldError([document.getElementById('discInput')],'⚠️ กรอกตัวเลขให้ถูกต้อง');return;} discValue=v; discReasonTxt=document.getElementById('discReason').value; cm('discModal'); renderCart(); toast2('💝 ส่วนลด '+(discType==='pct'?v+'%':'฿'+v)); }
 function clearDisc() { discValue = 0; discReasonTxt = ''; renderCart(); }
 
 // ── NOTE ──
@@ -829,7 +831,7 @@ function voidOrder() { clearCart(); cm('otherModal'); toast2('🚫 ยกเล�
 function reprintLast() { if(!lastData){toast2('ไม่มีใบเสร็จล่าสุด');return;} cm('otherModal'); showSuccess(lastData); }
 
 // ── PAYMENT ──
-function setPay(btn, m) { payMethod = m; document.querySelectorAll('.pay-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+function setPay(btn, m) { payMethod = m; document.querySelectorAll('.pay-btn').forEach(b => { b.classList.toggle('active',b===btn); b.setAttribute('aria-pressed',String(b===btn)); }); clearFieldError(document.getElementById('recvInput')); }
 function calcChange() {
   const grand = getGrand(), recv = parseFloat(document.getElementById('recvInput').value)||0, ch = Math.max(0, recv-grand);
   document.getElementById('changeMain').textContent = Math.floor(ch);
@@ -871,7 +873,7 @@ async function doCheckout() {
   const items = Object.values(cart);
   if (!items.length) { toast2('⚠️ กรุณาเลือกเมนูก่อน'); return; }
   const grand = getGrand(), recv = parseFloat(document.getElementById('recvInput').value)||0;
-  if (payMethod === 'cash' && recv < grand) { toast2('⚠️ รับเงินไม่ครบ (฿' + grand + ')'); return; }
+  if (payMethod === 'cash' && recv < grand) { fieldError([document.getElementById('recvInput')],'⚠️ รับเงินไม่ครบ (฿' + grand + ')'); return; }
 
   const btnPay = document.getElementById('btnPay');
   if (btnPay.disabled) return;
@@ -966,6 +968,8 @@ const modalOrigins=new Map(), modalInert=new Map();
 function modalControls(modal){return [...modal.querySelectorAll('button,input,textarea,select,a[href],[tabindex="0"]')].filter(e=>!e.disabled&&e.getClientRects().length);}
 function om(id) {
   const modal=document.getElementById(id);modalOrigins.set(id,document.activeElement);
+  modal.querySelectorAll('.a11y-message').forEach(e=>e.textContent='');
+  modal.querySelectorAll('[aria-invalid]').forEach(clearFieldError);
   modal.classList.add('open');modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');
   const title=modal.querySelector('.modal-title');if(title){title.id=id+'Title';modal.setAttribute('aria-labelledby',title.id);}
   for(const child of document.body.children){if(child===modal||['SCRIPT','STYLE','LINK'].includes(child.tagName))continue;if(!modalInert.has(child))modalInert.set(child,child.inert);child.inert=true;}
@@ -980,7 +984,58 @@ function cm(id) {
 function showLoad() { document.getElementById('loadingBar').style.width='70%'; }
 function hideLoad() { const b=document.getElementById('loadingBar'); b.style.width='100%'; setTimeout(()=>{b.style.width='0';},300); }
 let _tt;
-function toast2(msg) { const t=document.getElementById('toastEl'); t.textContent=msg; t.classList.add('show'); clearTimeout(_tt); _tt=setTimeout(()=>t.classList.remove('show'),2200); }
+// Separate announcements from the visual toast; modal regions stay outside inert siblings.
+const announcementTimers=new Map();
+document.querySelectorAll('.modal-bg').forEach(modal=>{
+  for(const [suffix,role] of [['Status','status'],['Alert','alert']]){
+    const region=document.createElement('div');region.id=modal.id+suffix;region.className='sr-only a11y-message';region.setAttribute('role',role);region.setAttribute('aria-atomic','true');modal.querySelector('.modal').append(region);
+  }
+});
+function messageRegion(urgent){const modal=document.querySelector('.modal-bg.open');return document.getElementById((modal?modal.id:'pos')+(urgent?'Alert':'Status'));}
+function clearFieldError(input){
+  const id=input.dataset.errorRegion;if(!id)return;
+  input.removeAttribute('aria-invalid');
+  const remaining=(input.getAttribute('aria-describedby')||'').split(' ').filter(x=>x&&x!==id);
+  if(remaining.length)input.setAttribute('aria-describedby',remaining.join(' '));else input.removeAttribute('aria-describedby');
+  delete input.dataset.errorRegion;
+  const region=document.getElementById(id);clearTimeout(announcementTimers.get(region));if(region)region.textContent='';
+}
+function fieldError(inputs,msg){
+  const region=messageRegion(true);
+  inputs.forEach(input=>{clearFieldError(input);input.setAttribute('aria-invalid','true');input.dataset.errorRegion=region.id;input.setAttribute('aria-describedby',[(input.getAttribute('aria-describedby')||''),region.id].filter(Boolean).join(' '));});
+  toast2(msg,true);
+}
+document.addEventListener('input',e=>{
+  if(e.target.type==='radio')document.querySelectorAll('input[type="radio"]').forEach(input=>{if(input.name===e.target.name)clearFieldError(input);});else clearFieldError(e.target);
+});
+function toast2(msg,urgent=false) {
+  const t=document.getElementById('toastEl');t.textContent=msg;t.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('show'),2200);
+  const region=messageRegion(urgent||/^[⚠❌]/u.test(msg));clearTimeout(announcementTimers.get(region));region.textContent='';
+  announcementTimers.set(region,setTimeout(()=>{if(!region.closest('[inert]'))region.textContent=msg;},30));
+}
+
+// Native Tab scrolling can leave the focused control underneath the fixed cart bar.
+const cartBar=document.getElementById('mobileCartSummary');
+function revealMobileFocus(){
+  const target=document.activeElement;
+  if(!target.matches('.main :focus-visible') || !matchMedia('(max-width:767px)').matches) return;
+  const bar=cartBar.getBoundingClientRect();
+  const bottom=bar.height ? bar.top : window.innerHeight;
+  const box=target.getBoundingClientRect();
+  const gap=8*(box.width / (target.offsetWidth || 1));
+  // Center oversized product cards so their middle stays reachable.
+  const delta=box.height+2*gap>bottom ? (box.top+box.bottom-bottom)/2
+    : box.bottom+gap>bottom ? box.bottom+gap-bottom
+    : box.top<gap ? box.top-gap : 0;
+  if(Math.abs(delta)>0.5) window.scrollBy({top:delta,behavior:'instant'});
+}
+document.addEventListener('focusin',()=>requestAnimationFrame(revealMobileFocus));
+if(window.ResizeObserver){
+  new ResizeObserver(()=>{
+    if(cartBar.offsetHeight) document.body.style.setProperty('--cart-bar-height',cartBar.offsetHeight+'px');
+    requestAnimationFrame(revealMobileFocus);
+  }).observe(cartBar);
+}
 
 // ── KEYBOARD ──
 document.addEventListener('keydown', e => {
