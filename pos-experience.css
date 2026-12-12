@@ -23,7 +23,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 @media(prefers-reduced-motion:reduce){.mc,.mc img{transition:none!important;transform:none!important}}
 #mobileCartSummary{display:none}
 @media(max-width:767px){
- body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+ body{padding-bottom:calc(var(--cart-bar-height,60px) + 16px)}
  #mobileCartSummary{display:block;position:fixed;bottom:0;left:0;width:100%;z-index:45;min-height:60px;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:#143D2B;color:#FFFDF9;border:0;font-weight:700;font-size:16px}
  #posCart{scroll-margin-top:16px}
  body:has(.modal-bg.open) #mobileCartSummary,body:has(input:focus,textarea:focus,select:focus) #mobileCartSummary{display:none}

@@ -99,7 +99,55 @@ for(const width of [320,390,1280]){
    }
  }
  await p.waitForTimeout(2300);await p.screenshot({path:path.join(out,'css-zoom-200-'+width+'.png'),fullPage:true});
+ if(width<=390){
+   for(const height of [568,900]){
+     await p.setViewportSize({width,height});
+     await checkKeyboardPath(p,width,height);
+   }
+ }
  assert.deepEqual(errors,[]);results.push({width,accessibleNames:true,selectionStates:true,fieldErrors:true,modalLiveRegions:true,keyboardTrap:true,focusReturn:true,cssZoomSimulation:200,zoomReflow,pageErrors:errors});await p.close();
 }
 fs.writeFileSync(path.join(out,'result.json'),JSON.stringify({synthetic:true,noLiveSales:true,results,limitations:['CSS zoom simulation only; native browser zoom unverified','VoiceOver/NVDA and physical browsers not tested','Not full WCAG acceptance']},null,2));console.log('Accessibility checks passed at 320, 390, 1280px');
 }finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
+
+
+// Set the initial position once. Only keyboard navigation can reveal subsequent targets.
+async function checkKeyboardPath(p,width,height){
+  await p.locator('.ci-stepper').last().evaluate(step=>{
+    step.scrollIntoView({block:'center',behavior:'instant'});
+    step.querySelector('button').focus();
+  });
+  const pathForward=['.ci:last-child .cs-btn:last-child','.btn-clear','.btn-note',
+    '.cat-btn','.cat-search input','.mc','.mc', ...Array(4).fill('.sc-btn'),
+    '#recvInput', ...Array(4).fill('.pay-btn'),'#btnPay'];
+  const steps=[];
+  for(const key of ['Tab','Shift+Tab']){
+    const sequence=key==='Tab'?pathForward:pathForward.slice(0,-1).reverse();
+    for(const selector of sequence){
+      await p.keyboard.press(key);
+      await p.waitForTimeout(300);
+      const step=await p.evaluate(selector=>{
+        const el=document.activeElement, r=el.getBoundingClientRect();
+        const bar=document.querySelector('#mobileCartSummary').getBoundingClientRect();
+        const limit=bar.height?bar.top:innerHeight;
+        const style=getComputedStyle(el);
+        const ring=Math.max(0,parseFloat(style.outlineWidth)+parseFloat(style.outlineOffset))*2;
+        const visible=[.05,.5,.95].map(t=>el.contains(document.elementFromPoint(r.left+r.width/2,r.top+t*r.height)));
+        return {target:el.id||el.innerText.trim().slice(0,20),matches:el.matches(selector),
+          top:r.top,bottom:r.bottom,limit,ring,visible,oversize:r.height+2*ring>limit};
+      },selector);
+      steps.push({key,...step});
+      assert(step.matches,JSON.stringify({width,height,key,selector,step}));
+      if(step.oversize){
+        assert.equal(selector,'.mc');
+        assert(step.visible[1],JSON.stringify(step));
+      }else{
+        assert(step.visible.every(Boolean)&&step.top>=step.ring-1&&step.bottom+step.ring<=step.limit+1,
+          JSON.stringify({width,height,key,selector,step}));
+      }
+      if((key==='Tab'&&selector==='.btn-clear')||(key==='Shift+Tab'&&step.target.includes('เงินสด')))
+        await p.screenshot({path:path.join(out,'focus-'+width+'-'+height+'-'+key+'.png')});
+    }
+  }
+  fs.writeFileSync(path.join(out,'focus-'+width+'-'+height+'.json'),JSON.stringify({width,height,steps},null,2));
+}

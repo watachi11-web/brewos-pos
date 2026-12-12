@@ -43,3 +43,16 @@ The mobile price and stepper now share the full row and wrap when needed. The ke
 [320px cart](pos-accessibility-evidence/cart-zoom-200-320.png) · [390px cart](pos-accessibility-evidence/cart-zoom-200-390.png) · [Measured bounds](pos-accessibility-evidence/result.json)
 
 These viewport captures show the second variant after increment. The fixed summary partially covers lower actions at this scroll position. Reachability across all scroll positions, native browser zoom and assistive technology remain unverified.
+
+## Keyboard focus above the mobile cart summary, 12 December 2026
+
+Reproduced the hidden Clear button at 320×568. Before the fix its vertical bounds were 476–568px with the bar starting at 432px. After the fix they were 324–416px, leaving room for the 12px focus outline. The mobile view measures the fixed bar and scrolls only when the focused control needs space.
+
+The accessibility runner centers the last stepper once per viewport and uses Tab through Pay, then Shift+Tab back to the stepper. It does not reposition targets between keys. At CSS zoom 200%, all four viewports passed 33 steps each. After 300ms the test checks the focused control against its expected selector, outline clearance, and hit tests at 5%, 50% and 95% of its height. At 568px height the two product cards exceed the usable height. Those eight forward/reverse observations check center visibility only. The remaining 124 observations passed all three hit tests and outline bounds.
+
+- [320×568](pos-accessibility-evidence/focus-320-568.json) · [Clear](pos-accessibility-evidence/focus-320-568-Tab.png) · [Cash](pos-accessibility-evidence/focus-320-568-Shift+Tab.png)
+- [320×900](pos-accessibility-evidence/focus-320-900.json)
+- [390×568](pos-accessibility-evidence/focus-390-568.json)
+- [390×900](pos-accessibility-evidence/focus-390-900.json)
+
+The 36 selected regressions and simulated sale/recovery flow passed again. This test covers keyboard navigation with synthetic data. It does not certify native zoom, assistive technology or visibility of unfocused controls at arbitrary scroll positions.
