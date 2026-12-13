@@ -32,3 +32,11 @@ node tools/qa/pos-experience.cjs
 ```
 
 Pending checks include native zoom, VoiceOver/NVDA, physical Safari/Firefox, thermal printer width and pagination, and end-to-end verification with a separate staging backend. Synthetic receipts do not certify the live ledger.
+
+## Independent carts in two tabs
+
+[Four Chrome scenarios at 390×850](tabs.json) use two populated carts before A submits. Only A owns the submitted receipt ID. While the result is unknown, A blocks changes to the cart, tender and payment shortcuts. Both tabs block new checkout and can verify the pending ID. B keeps its own basket when A completes normally, when A or B recovers A, and when the original submission is definitively rejected.
+
+The test compares all cart lines and modifiers, member, discount and reason, note, method, total and tender. B has an oat latte at ฿75 with ฿100 tendered, and a ฿5 discount in three scenarios. A stays at ฿85.25 after a pointer click on plus and attempted shortcuts. Unverified checks sent no extra order. The second submit in recovery is the identical request after verification. A becomes editable after resolution.
+
+Cart ownership is held in page memory. Reload preserves the existing shared pending request, but does not restore an unrelated unsaved cart. The backend and sale-client protocol are unchanged.

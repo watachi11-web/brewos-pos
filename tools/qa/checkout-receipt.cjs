@@ -37,6 +37,82 @@ const products=['แซนวิชไก่','ลาเต้เย็น'].map
     if(action==='get_sale_status')data={success:true,order_id:posts.at(-1).receipt_id,verified};
     return route.fulfill({json:{success:true,data}});
   });
+  if(width===390){
+    const scenarios=[];
+    for(const scenario of ['normal','owner-recovery','other-recovery','rejected']){
+      const a=await ctx.newPage(), b=await ctx.newPage();
+      for(const tab of [a,b]){
+        tab.setDefaultTimeout(6000);
+        tab.on('pageerror',e=>errors.push(e.message));
+        await tab.goto('https://preview.test/pos.html');
+        await tab.locator('.mc').nth(tab===a?0:1).click();
+        await tab.locator('#modifierModal input[value="'+(tab===a?'regular':'oat')+'"]').check();
+        await tab.click('#modifierModal .mbtn-orange');
+        await tab.fill('#recvInput',tab===a?'500':'100');
+      }
+      const read=tab=>tab.evaluate(()=>JSON.parse(JSON.stringify({
+        cart,selectedMember,orderNote,discType,discValue,discReasonTxt,payMethod,
+        total:getGrand(),recv:document.querySelector('#recvInput').value
+      })));
+      assert.equal((await read(b)).total,75);
+      await b.locator('.sc-btn').nth(2).click();
+      await b.fill('#mSearch','Member');await b.click('#mResults button');
+      await b.click('.btn-note');await b.fill('#noteInput','B only');await b.click('#noteModal .mbtn-ok');
+      if(scenario!=='owner-recovery'){
+        await b.locator('.sc-btn').first().click();await b.click('#dTypeAmt');
+        await b.fill('#discInput','5');await b.fill('#discReason','B discount');await b.click('#discModal .mbtn-ok');
+      }
+      const originalA=await read(a),originalB=await read(b);
+      const recover=scenario.endsWith('recovery');
+      mode=recover?'lost':scenario==='normal'?'delay':'reject';
+      await a.click('#btnPay');
+      if(mode==='delay'){
+        await b.waitForFunction(()=>document.querySelector('#btnPay').disabled);
+        assert.deepEqual(await read(b),originalB);
+        while(!release)await a.waitForTimeout(10);
+        release();release=null;
+      }
+      await a.waitForFunction(()=>!saleBusy);
+      const operator=scenario==='other-recovery'?b:a;
+      if(recover){
+        await b.waitForFunction(()=>document.querySelector('#btnPay').disabled);
+        assert(await a.isEnabled('#saleRecover'));
+        assert(await a.evaluate(()=>['.lp','.cp','.rp-body'].every(s=>document.querySelector(s).inert)));
+        assert(!await b.locator('.lp').evaluate(el=>el.inert));
+        const plus=a.locator('.cs-btn[data-qty-delta="1"]').first();
+        await plus.evaluate(el=>el.scrollIntoView({block:'center'}));
+        const box=await plus.boundingBox();
+        await a.mouse.click(box.x+box.width/2,box.y+box.height/2);
+        for(const key of ['F2','F3','F4','F5','F7','Enter'])await a.keyboard.press(key);
+        assert.equal(await a.locator('.modal-bg.open').count(),0);
+        assert.deepEqual(await read(a),originalA);
+        await operator.click('#saleRecover');await operator.waitForFunction(()=>!saleBusy);
+        assert.equal(posts.length,1);
+        assert(await a.locator('.lp').evaluate(el=>el.inert));
+        verified=true;mode='ok';
+        await operator.click('#saleRecover');
+        await operator.waitForSelector('#successModal.open');
+        assert.deepEqual(posts[1],posts[0]);
+        assert.match(await operator.innerText('#rcptBox'),/85[.]25/);
+        if(operator===b)assert.equal(await b.innerText('#receiptClose'),'กลับไปบิลปัจจุบัน');
+      }
+      if(scenario!=='rejected'){
+        await operator.click('#receiptClose');
+        await a.waitForFunction(()=>Object.keys(cart).length===0);
+      }else assert.deepEqual(await read(a),originalA);
+      await b.waitForFunction(()=>!document.querySelector('#btnPay').disabled);
+      assert.deepEqual(await read(b),originalB);
+      assert.equal(posts.length,recover?2:1);
+      for(const tab of [a,b])assert(!await tab.locator('.lp').evaluate(el=>el.inert));
+      await a.locator('.mc').first().click();await a.waitForSelector('#modifierModal.open');
+      scenarios.push({scenario,operator:operator===a?'A':'B',preservedB:true,totalB:originalB.total,
+        tenderB:originalB.recv,posts:posts.length,matchedRecovery:recover,ownerUnlocked:true});
+      await a.close();await b.close();
+      posts=[];verified=false;mode='ok';
+    }
+    fs.writeFileSync(path.join(out,'tabs.json'),JSON.stringify({synthetic:true,scenarios},null,2));
+    console.log('Independent carts passed');
+  }
   const p=await ctx.newPage();
   p.setDefaultTimeout(6000);
   p.on('pageerror',e=>errors.push(e.message));

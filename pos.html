@@ -862,6 +862,15 @@ function calcChange() {
 
 // ── CHECKOUT ──
 let saleClient, saleBusy=false;
+// Ownership lives only as long as this page's cart. A reload, new tab or
+// recovery attempt must never claim another tab's submitted basket.
+let cartReceiptId=null;
+function finishSubmittedCart(receipt){
+  if(!cartReceiptId || receipt.rcpId!==cartReceiptId)return false;
+  cartReceiptId=null;
+  clearCart(false);
+  return true;
+}
 function getSaleClient(){
   if(!saleClient)saleClient=BrewSaleClient.create({submitOrder:API.submitOrder,saleStatus:p=>apiPost('get_sale_status',p)},localStorage,navigator.locks);
   return saleClient;
@@ -882,24 +891,48 @@ function refreshSalePending(){
   document.getElementById('saleRecover').disabled=saleBusy;
 }
 async function recoverSale(){
-  if(saleBusy)return;saleBusy=true;lockSaleEditing(true);saleFeedback('กำลังตรวจผลบิลเดิม…');refreshSalePending();showLoad();
-  try{const recovered=await getSaleClient().recover();lastData=recovered.receipt;
-    clearCart(false);
+  if(saleBusy)return;
+  saleBusy=true;
+  lockSaleEditing(true);
+  saleFeedback('กำลังตรวจผลบิลเดิม…');
+  refreshSalePending();
+  showLoad();
+  try{
+    const recovered=await getSaleClient().recover();
+    lastData=recovered.receipt;
+    finishSubmittedCart(lastData);
     saleFeedback('');
     lockSaleEditing(false);
-    showSuccess(lastData,false,true);}
-  catch(e){saleFeedback('ยังยืนยันบิลไม่ได้ กรุณาตรวจผลบิลเดิมอีกครั้ง');toast2(e.message);}
-  finally{lockSaleEditing(false);saleBusy=false;hideLoad();refreshSalePending();}
+    showSuccess(lastData,false,true);
+  }catch(e){
+    saleFeedback('ยังยืนยันบิลไม่ได้ กรุณาตรวจผลบิลเดิมอีกครั้ง');
+    toast2(e.message);
+  }finally{
+    saleBusy=false;
+    lockSaleEditing(!!cartReceiptId);
+    hideLoad();
+    refreshSalePending();
+  }
 }
 window.addEventListener('storage',e=>{
-  if(e.key!==BrewSaleClient.KEY)return;
-  try{if(e.oldValue&&!e.newValue){const old=JSON.parse(e.oldValue),done=JSON.parse(localStorage.getItem(BrewSaleClient.COMPLETED_KEY)||'null');
-    if(done&&done.order_id===old.request.receipt_id){saleFeedback('');clearCart(false);lastData=done.receipt;toast2('บิลยืนยันแล้วจากอีกแท็บ เริ่มบิลใหม่ได้');}
-  }}catch(_e){}
-  refreshSalePending();
+  if(e.key===BrewSaleClient.COMPLETED_KEY && e.newValue && cartReceiptId){
+    // Use this event's receipt even if a later sale has already replaced the
+    // shared completion record. Never infer ownership from the shared key.
+    try{
+      const done=JSON.parse(e.newValue);
+      if(done.order_id===cartReceiptId && done.receipt?.rcpId===cartReceiptId){
+        finishSubmittedCart(done.receipt);
+        lastData=done.receipt;
+        saleFeedback('');
+        lockSaleEditing(saleBusy);
+        toast2('บิลยืนยันแล้วจากอีกแท็บ เริ่มบิลใหม่ได้');
+      }
+    }catch(_e){}
+  }
+  if(e.key===BrewSaleClient.KEY)refreshSalePending();
 });
 async function doCheckout() {
-  if(saleBusy)return;
+  if(saleBusy||cartReceiptId)return;
   if(!window.crypto||typeof window.crypto.randomUUID!=='function'){toast2('กรุณาเปิด POS ผ่าน HTTPS ในเบราว์เซอร์รุ่นล่าสุด');return;}
   try{if(getSaleClient().pending()){refreshSalePending();toast2('กรุณาตรวจผลบิลค้างก่อน');return;}}
   catch(e){refreshSalePending();toast2(e.message);return;}
@@ -938,6 +971,7 @@ async function doCheckout() {
     const readiness=await apiGet('ping');
     if(selectedMember&&readiness.customer_linking!==true)throw Error('ระบบเชื่อมสมาชิกยังไม่พร้อม กรุณาอัปเดตระบบก่อนขายแบบสมาชิก');
     if(readiness.atomic_sales!==true)throw Error('ระบบขายรุ่นใหม่ยังไม่พร้อม กรุณาติดต่อผู้ดูแลก่อนบันทึก');
+    cartReceiptId=rcpId;
     const saved = await getSaleClient().commit({
       sale_client_version: 'atomic-v1',
       customer_name: custName,
@@ -964,7 +998,7 @@ async function doCheckout() {
     lastData = saved.receipt;
     saleFeedback('');
     lockSaleEditing(false);
-    clearCart(false);
+    finishSubmittedCart(lastData);
     showSuccess(lastData);
     const shortages = result && result.stock && Array.isArray(result.stock.shortages) ? result.stock.shortages : [];
     if (shortages.length) {
@@ -973,14 +1007,19 @@ async function doCheckout() {
     }
   } catch(e) {
     console.error('❌ doCheckout failed:', e);
-    let unresolved=true;try{unresolved=!!getSaleClient().pending();}catch(_e){}
+    let unresolved=true;
+    try{
+      const pending=getSaleClient().pending();
+      unresolved=!!pending;
+      if(pending?.request.receipt_id!==rcpId)cartReceiptId=null;
+    }catch(_e){}
     saleFeedback(unresolved?'':'บันทึกไม่สำเร็จ รายการยังอยู่ ตรวจสอบก่อนลองอีกครั้ง');
     toast2(unresolved?'ยังยืนยันผลบิลไม่ได้ กรุณากดตรวจผลบิลค้าง ห้ามรับเงินซ้ำ':'ยังไม่ได้บันทึก: '+e.message);
     // #FIX — ไม่โชว์ใบเสร็จ/ล้างตะกร้าถ้า backend fail จริง (เดิม optimistic UI ทำให้พนักงาน
     // เข้าใจผิดว่าออเดอร์บันทึกสำเร็จ ทั้งที่ Sheet ไม่มีข้อมูลออเดอร์นั้นเลย)
   } finally {
     hideLoad();
-    lockSaleEditing(false);
+    lockSaleEditing(!!cartReceiptId);
     saleBusy = false;
     refreshSalePending();
   }
@@ -988,7 +1027,7 @@ async function doCheckout() {
 
 function showSuccess(d,copy=false,recovered=false) {
   document.getElementById('successModalTitle').textContent=copy?'สำเนาใบเสร็จล่าสุด':recovered?'ยืนยันบิลเดิมแล้ว ไม่ต้องรับเงินซ้ำ':'บันทึกการขายสำเร็จ';
-  document.getElementById('receiptClose').textContent=copy?'กลับไปบิลปัจจุบัน':'เริ่มบิลใหม่';
+  document.getElementById('receiptClose').textContent=(copy||(recovered&&Object.keys(cart).length))?'กลับไปบิลปัจจุบัน':'เริ่มบิลใหม่';
   const money=value=>'฿'+Number(value).toFixed(2);
   let html = d.items.map(i => { const mt=(i.modifiers||[]).map(m=>modifierOptionName(i.menu,m.option_id)).join(' · '); return `<div class="rcpt-row"><span>${escHtml(i.menu.name)} ×${i.qty}${mt?`<span class="rcpt-mod">${escHtml(mt)}</span>`:''}</span><span>${money(getCartUnitPrice(i)*i.qty)}</span></div>`; }).join('');
   html += '<div class="rcpt-div"></div>';
@@ -1093,7 +1132,11 @@ document.addEventListener('keydown', e => {
     if(e.key==='Tab'){const nodes=modalControls(modal),first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&(document.activeElement===first||document.activeElement===modal.querySelector('.success-title'))){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}
     return;
   }
-  if(saleBusy)return;
+  if(saleBusy||cartReceiptId){
+    // F5 is a POS shortcut. Suppress its browser reload while edits are locked.
+    if(/^F[2-9]$/.test(e.key))e.preventDefault();
+    return;
+  }
   if (['INPUT','TEXTAREA','SELECT','BUTTON','A'].includes(e.target.tagName)) return;
   if (e.key === 'Enter') doCheckout();
   if (e.key === 'F2') { e.preventDefault(); openDiscModal(); }

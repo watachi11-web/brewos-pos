@@ -1,0 +1,45 @@
+{
+  "synthetic": true,
+  "scenarios": [
+    {
+      "scenario": "normal",
+      "operator": "A",
+      "preservedB": true,
+      "totalB": 70,
+      "tenderB": "100",
+      "posts": 1,
+      "matchedRecovery": false,
+      "ownerUnlocked": true
+    },
+    {
+      "scenario": "owner-recovery",
+      "operator": "A",
+      "preservedB": true,
+      "totalB": 75,
+      "tenderB": "100",
+      "posts": 2,
+      "matchedRecovery": true,
+      "ownerUnlocked": true
+    },
+    {
+      "scenario": "other-recovery",
+      "operator": "B",
+      "preservedB": true,
+      "totalB": 70,
+      "tenderB": "100",
+      "posts": 2,
+      "matchedRecovery": true,
+      "ownerUnlocked": true
+    },
+    {
+      "scenario": "rejected",
+      "operator": "A",
+      "preservedB": true,
+      "totalB": 70,
+      "tenderB": "100",
+      "posts": 1,
+      "matchedRecovery": false,
+      "ownerUnlocked": true
+    }
+  ]
+}
