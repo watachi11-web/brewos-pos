@@ -199,6 +199,7 @@ button{cursor:pointer}
 <link rel="stylesheet" href="navigation.css?v=1">
 <link rel="stylesheet" href="system-icons.css?v=1">
 <link rel="stylesheet" href="pos-experience.css?v=1">
+<link rel="stylesheet" href="pos-checkout.css?v=1">
 <script src="pos-category-icons.js?v=1"></script>
 </head>
 <body>
@@ -314,38 +315,22 @@ button{cursor:pointer}
 
   <!-- RIGHT: CHECKOUT -->
   <div class="rp">
-    <div class="rp-head"><div class="rp-title">สรุปการชำระเงิน</div></div>
+    <div class="rp-head"><div class="rp-title">รับชำระเงิน</div></div>
     <div class="rp-body">
       <div>
         <div class="rp-sum-row"><span class="rp-sum-lbl">ยอดรวม</span><span class="rp-sum-val" id="rpSub">฿0.00</span></div>
         <div class="rp-sum-row"><span class="rp-sum-lbl">ส่วนลด</span><span class="rp-sum-val disc" id="rpDisc">฿0.00</span></div>
       </div>
       <div class="rp-total-block">
-        <div class="rp-total-lbl">ยอดสุทธิ</div>
+        <div class="rp-total-lbl">ยอดที่ต้องรับ</div>
         <div class="rp-total-amt">
           <span class="rp-total-sym">฿</span>
-          <span class="rp-total-main" id="rpTotalMain">0</span>
-          <span class="rp-total-dec">.00</span>
-        </div>
-      </div>
-      <div>
-        <label class="rp-recv-lbl" for="recvInput">รับเงิน (บาท)</label>
-        <div class="rp-recv-wrap">
-          <input class="rp-recv-input" type="number" id="recvInput" placeholder="0" oninput="calcChange()">
-          <span class="rp-recv-unit">บาท</span>
-        </div>
-      </div>
-      <div class="rp-change">
-        <span class="rp-change-lbl">เงินทอน</span>
-        <div class="rp-change-amt">
-          <span class="rp-change-sym">฿</span>
-          <span class="rp-change-main" id="changeMain">0</span>
-          <span class="rp-change-dec">.00</span>
+          <span class="rp-total-main" id="rpTotalMain">0.00</span>
         </div>
       </div>
       <div>
         <div class="rp-pay-lbl">วิธีการชำระเงิน</div>
-        <div class="pay-grid">
+        <div class="pay-grid" role="group" aria-label="วิธีชำระเงิน">
           <button class="pay-btn active" aria-pressed="true" onclick="setPay(this,'cash')">
             <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
             <span class="pay-btn-lbl">เงินสด</span><span class="pay-btn-key">F6</span>
@@ -364,15 +349,34 @@ button{cursor:pointer}
           </button>
         </div>
       </div>
+      <div id="cashPanel">
+        <label class="rp-recv-lbl" for="recvInput">รับเงิน (บาท)</label>
+        <div class="rp-recv-wrap">
+          <input class="rp-recv-input" type="number" inputmode="decimal" step="any" id="recvInput" placeholder="0" oninput="calcChange()">
+          <span class="rp-recv-unit">บาท</span>
+        </div>
+        <div id="quickCash" aria-label="ยอดรับด่วน" role="group">
+          <button type="button" onclick="fillTender(getGrand())">พอดี</button>
+          <button type="button" onclick="fillTender(300)">฿300</button>
+          <button type="button" onclick="fillTender(500)">฿500</button>
+          <button type="button" onclick="fillTender(1000)">฿1,000</button>
+        </div>
+        <div class="rp-change" role="status" aria-atomic="true">
+          <span class="rp-change-lbl" id="changeLabel">เงินทอน</span>
+          <b class="rp-change-main" id="changeMain">฿0.00</b>
+        </div>
+      </div>
+      <p id="paymentHint" role="status" hidden></p>
     </div>
     <div class="rp-foot">
+      <div id="saleFeedback" role="status" aria-atomic="true"></div>
       <div id="salePending" hidden role="status" style="padding:10px;margin-bottom:10px;background:#fff3df;border-radius:10px;font-size:12px">
         <div id="salePendingText"></div>
         <button type="button" id="saleRecover" onclick="recoverSale()" style="margin-top:8px;padding:8px">ตรวจผลบิลค้าง</button>
       </div>
       <button class="btn-pay" id="btnPay" onclick="doCheckout()">
         <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
-        ชำระเงิน (Enter)
+        <span id="payAction">ยืนยันรับเงิน</span> <small>Enter</small>
       </button>
     </div>
   </div>
@@ -448,17 +452,16 @@ button{cursor:pointer}
 <!-- MODAL: สำเร็จ -->
 <div class="modal-bg" id="successModal">
   <div class="modal success-center">
-    <div class="success-icon">✅</div>
-    <div class="success-title">ชำระเงินสำเร็จ!</div>
-    <div class="success-sub">ขอบคุณที่ใช้บริการ 🙏<br>สดใหม่ทุกวัน · ทำด้วยความใส่ใจ · ขอบคุณที่อุดหนุน</div>
+    <h2 class="success-title modal-title" tabindex="-1" id="successModalTitle">บันทึกการขายสำเร็จ</h2>
     <div class="rcpt-box" id="rcptBox"></div>
     <div class="modal-row">
-      <button class="modal-btn mbtn-cancel" onclick="closeSuccess()">✕ ปิด</button>
+      <button class="modal-btn mbtn-cancel" id="receiptClose" onclick="closeSuccess()">เริ่มบิลใหม่</button>
       <button class="modal-btn mbtn-ok" onclick="window.print()">🖨️ พิมพ์ใบเสร็จ</button>
     </div>
   </div>
 </div>
 
+<div id="printNotice" hidden>ไม่มีใบเสร็จที่ยืนยันสำหรับพิมพ์ในหน้านี้</div>
 <div class="toast" id="toastEl" aria-hidden="true"></div>
 <div class="sr-only" id="posStatus" role="status" aria-atomic="true"></div>
 <div class="sr-only" id="posAlert" role="alert" aria-atomic="true"></div>
@@ -718,7 +721,7 @@ function chgQty(key, d) {
   renderCart();
   if(focusWasInCart){const buttons=[...document.querySelectorAll('#cartItems [data-cart-key]')];const target=buttons.find(b=>b.dataset.cartKey===key&&b.dataset.qtyDelta===delta)||buttons[0]||document.querySelector('.cat-search input');target?.focus();}
 }
-function clearCart() {
+function clearCart(announce=true) {
   Object.keys(cart).forEach(k => delete cart[k]);
   discValue = 0; discReasonTxt=''; orderNote = ''; selectedMember = null;
   document.getElementById('custText').textContent = 'ลูกค้าทั่วไป';
@@ -727,7 +730,7 @@ function clearCart() {
   document.getElementById('discRow').classList.remove('show');
   document.getElementById('recvInput').value = '';
   renderCart();
-  toast2('🗑️ ล้างรายการแล้ว');
+  if(announce)toast2('🗑️ ล้างรายการแล้ว');
 }
 function getCartUnitPrice(i){ return Number(i.menu.price||0) + modifierPriceDelta(i.modifiers||[], i.menu); }
 function getSub() { return Object.values(cart).reduce((s,i) => s + getCartUnitPrice(i) * i.qty, 0); }
@@ -748,7 +751,8 @@ function renderCart() {
   document.getElementById('cartSubAmt').textContent = '฿' + sub;
   document.getElementById('rpSub').textContent = '฿' + sub.toFixed(2);
   document.getElementById('rpDisc').textContent = '฿' + disc.toFixed(2);
-  document.getElementById('rpTotalMain').textContent = grand;
+  document.getElementById('rpTotalMain').textContent = grand.toFixed(2);
+  document.getElementById('payAction').textContent = 'ยืนยันรับเงิน ฿'+grand.toFixed(2);
   document.getElementById('cartGrand').textContent = '฿' + grand;
   disc > 0 ? (document.getElementById('discRow').classList.add('show'), document.getElementById('discLbl').textContent = discType==='pct'?'('+discValue+'%)':'', document.getElementById('discAmt').textContent = '-฿'+disc) : document.getElementById('discRow').classList.remove('show');
   orderNote ? (document.getElementById('noteRow').classList.add('show'), document.getElementById('notePrev').textContent = orderNote) : document.getElementById('noteRow').classList.remove('show');
@@ -828,13 +832,32 @@ document.getElementById('custNameInput').addEventListener('input',()=>{if(select
 // ── OTHER ──
 function openOtherModal() { om('otherModal'); }
 function voidOrder() { clearCart(); cm('otherModal'); toast2('🚫 ยกเลิกบิลแล้ว'); }
-function reprintLast() { if(!lastData){toast2('ไม่มีใบเสร็จล่าสุด');return;} cm('otherModal'); showSuccess(lastData); }
+function reprintLast() { if(!lastData){toast2('ไม่มีใบเสร็จล่าสุด');return;} cm('otherModal'); showSuccess(lastData,true); }
 
 // ── PAYMENT ──
-function setPay(btn, m) { payMethod = m; document.querySelectorAll('.pay-btn').forEach(b => { b.classList.toggle('active',b===btn); b.setAttribute('aria-pressed',String(b===btn)); }); clearFieldError(document.getElementById('recvInput')); }
+function setPay(btn, m) {
+  payMethod=m;
+  document.querySelectorAll('.pay-btn').forEach(b=>{
+    b.classList.toggle('active',b===btn);
+    b.setAttribute('aria-pressed',String(b===btn));
+  });
+  clearFieldError(document.getElementById('recvInput'));
+  document.getElementById('cashPanel').hidden=m!=='cash';
+  const hint=document.getElementById('paymentHint');
+  hint.hidden=m==='cash';
+  hint.textContent=({qr:'ให้ลูกค้าสแกน QR ของร้าน แล้วตรวจยอดเข้าในแอปร้านก่อนยืนยัน',
+    card:'ตรวจผลอนุมัติที่เครื่องรับบัตรก่อนยืนยัน',transfer:'ตรวจยอดโอนเข้าในบัญชีร้านก่อนยืนยัน'})[m]||'';
+}
+function fillTender(amount){
+  const input=document.getElementById('recvInput');
+  input.value=amount;
+  clearFieldError(input);
+  calcChange();
+}
 function calcChange() {
-  const grand = getGrand(), recv = parseFloat(document.getElementById('recvInput').value)||0, ch = Math.max(0, recv-grand);
-  document.getElementById('changeMain').textContent = Math.floor(ch);
+  const grand=getGrand(), recv=parseFloat(document.getElementById('recvInput').value)||0;
+  document.getElementById('changeLabel').textContent=recv<grand?'ยังขาด':'เงินทอน';
+  document.getElementById('changeMain').textContent='฿'+Math.abs(recv-grand).toFixed(2);
 }
 
 // ── CHECKOUT ──
@@ -842,6 +865,12 @@ let saleClient, saleBusy=false;
 function getSaleClient(){
   if(!saleClient)saleClient=BrewSaleClient.create({submitOrder:API.submitOrder,saleStatus:p=>apiPost('get_sale_status',p)},localStorage,navigator.locks);
   return saleClient;
+}
+function saleFeedback(text){
+  document.getElementById('saleFeedback').textContent=text;
+}
+function lockSaleEditing(busy){
+  document.querySelectorAll('.lp,.cp,.rp-body').forEach(panel=>{panel.inert=busy;});
 }
 function refreshSalePending(){
   const panel=document.getElementById('salePending'),text=document.getElementById('salePendingText');
@@ -853,15 +882,19 @@ function refreshSalePending(){
   document.getElementById('saleRecover').disabled=saleBusy;
 }
 async function recoverSale(){
-  if(saleBusy)return;saleBusy=true;refreshSalePending();showLoad();
-  try{const recovered=await getSaleClient().recover();lastData=recovered.receipt;clearCart();showSuccess(lastData);toast2('ยืนยันบิลเดิมสำเร็จ ไม่ต้องรับเงินซ้ำ');}
-  catch(e){toast2(e.message);}
-  finally{saleBusy=false;hideLoad();refreshSalePending();}
+  if(saleBusy)return;saleBusy=true;lockSaleEditing(true);saleFeedback('กำลังตรวจผลบิลเดิม…');refreshSalePending();showLoad();
+  try{const recovered=await getSaleClient().recover();lastData=recovered.receipt;
+    clearCart(false);
+    saleFeedback('');
+    lockSaleEditing(false);
+    showSuccess(lastData,false,true);}
+  catch(e){saleFeedback('ยังยืนยันบิลไม่ได้ กรุณาตรวจผลบิลเดิมอีกครั้ง');toast2(e.message);}
+  finally{lockSaleEditing(false);saleBusy=false;hideLoad();refreshSalePending();}
 }
 window.addEventListener('storage',e=>{
   if(e.key!==BrewSaleClient.KEY)return;
   try{if(e.oldValue&&!e.newValue){const old=JSON.parse(e.oldValue),done=JSON.parse(localStorage.getItem(BrewSaleClient.COMPLETED_KEY)||'null');
-    if(done&&done.order_id===old.request.receipt_id){clearCart();lastData=done.receipt;toast2('บิลยืนยันแล้วจากอีกแท็บ เริ่มบิลใหม่ได้');}
+    if(done&&done.order_id===old.request.receipt_id){saleFeedback('');clearCart(false);lastData=done.receipt;toast2('บิลยืนยันแล้วจากอีกแท็บ เริ่มบิลใหม่ได้');}
   }}catch(_e){}
   refreshSalePending();
 });
@@ -873,12 +906,14 @@ async function doCheckout() {
   const items = Object.values(cart);
   if (!items.length) { toast2('⚠️ กรุณาเลือกเมนูก่อน'); return; }
   const grand = getGrand(), recv = parseFloat(document.getElementById('recvInput').value)||0;
-  if (payMethod === 'cash' && recv < grand) { fieldError([document.getElementById('recvInput')],'⚠️ รับเงินไม่ครบ (฿' + grand + ')'); return; }
+  if (payMethod === 'cash' && recv < grand) { document.getElementById('recvInput').focus();fieldError([document.getElementById('recvInput')],'⚠️ รับเงินไม่ครบ (฿' + grand + ')'); return; }
 
   const btnPay = document.getElementById('btnPay');
   if (btnPay.disabled) return;
   btnPay.disabled = true;
   saleBusy = true;
+  lockSaleEditing(true);
+  saleFeedback('กำลังบันทึกการขาย…');
   showLoad();
 
   const bkk = new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Bangkok'}));
@@ -926,42 +961,54 @@ async function doCheckout() {
       throw new Error((result && result.error) || 'บันทึกออเดอร์ไม่สำเร็จ');
     }
 
-    lastData = data;
-    clearCart();
-    hideLoad();
-    showSuccess(data);
+    lastData = saved.receipt;
+    saleFeedback('');
+    lockSaleEditing(false);
+    clearCart(false);
+    showSuccess(lastData);
     const shortages = result && result.stock && Array.isArray(result.stock.shortages) ? result.stock.shortages : [];
     if (shortages.length) {
       console.warn('⚠️ Stock shortages:', shortages);
       toast2('⚠️ บันทึกออเดอร์แล้ว แต่สต๊อกติดลบ ' + shortages.length + ' รายการ — กรุณาตรวจนับสต๊อก');
-    } else {
-      toast2('✅ บันทึกออเดอร์สำเร็จ!');
     }
   } catch(e) {
     console.error('❌ doCheckout failed:', e);
-    hideLoad();
     let unresolved=true;try{unresolved=!!getSaleClient().pending();}catch(_e){}
+    saleFeedback(unresolved?'':'บันทึกไม่สำเร็จ รายการยังอยู่ ตรวจสอบก่อนลองอีกครั้ง');
     toast2(unresolved?'ยังยืนยันผลบิลไม่ได้ กรุณากดตรวจผลบิลค้าง ห้ามรับเงินซ้ำ':'ยังไม่ได้บันทึก: '+e.message);
     // #FIX — ไม่โชว์ใบเสร็จ/ล้างตะกร้าถ้า backend fail จริง (เดิม optimistic UI ทำให้พนักงาน
     // เข้าใจผิดว่าออเดอร์บันทึกสำเร็จ ทั้งที่ Sheet ไม่มีข้อมูลออเดอร์นั้นเลย)
   } finally {
+    hideLoad();
+    lockSaleEditing(false);
     saleBusy = false;
     refreshSalePending();
   }
 }
 
-function showSuccess(d) {
-  let html = d.items.map(i => { const mt=(i.modifiers||[]).map(m=>modifierOptionName(i.menu,m.option_id)).join(' · '); return `<div class="rcpt-row"><span>${escHtml(i.menu.name)} ×${i.qty}${mt?`<span class="rcpt-mod">${escHtml(mt)}</span>`:''}</span><span>฿${getCartUnitPrice(i)*i.qty}</span></div>`; }).join('');
+function showSuccess(d,copy=false,recovered=false) {
+  document.getElementById('successModalTitle').textContent=copy?'สำเนาใบเสร็จล่าสุด':recovered?'ยืนยันบิลเดิมแล้ว ไม่ต้องรับเงินซ้ำ':'บันทึกการขายสำเร็จ';
+  document.getElementById('receiptClose').textContent=copy?'กลับไปบิลปัจจุบัน':'เริ่มบิลใหม่';
+  const money=value=>'฿'+Number(value).toFixed(2);
+  let html = d.items.map(i => { const mt=(i.modifiers||[]).map(m=>modifierOptionName(i.menu,m.option_id)).join(' · '); return `<div class="rcpt-row"><span>${escHtml(i.menu.name)} ×${i.qty}${mt?`<span class="rcpt-mod">${escHtml(mt)}</span>`:''}</span><span>${money(getCartUnitPrice(i)*i.qty)}</span></div>`; }).join('');
   html += '<div class="rcpt-div"></div>';
-  if (d.disc > 0) html += `<div class="rcpt-row"><span>ส่วนลด</span><span style="color:var(--orange)">-฿${d.disc}</span></div>`;
-  html += `<div class="rcpt-row"><span>ยอดสุทธิ</span><span>฿${d.grand}</span></div>`;
-  if (d.payLabel === 'เงินสด') html += `<div class="rcpt-row"><span>รับเงิน</span><span>฿${d.recv}</span></div><div class="rcpt-row"><span>เงินทอน</span><span>฿${Math.max(0,d.change).toFixed(0)}</span></div>`;
+  html='<strong>BrewOS · '+(copy?'สำเนาใบเสร็จ':'ใบเสร็จรับเงิน')+'</strong><div class="rcpt-div"></div>'+html;
+  html+='<div class="rcpt-row"><span>ยอดรวม</span><span>'+money(d.sub??d.grand+d.disc)+'</span></div>';
+  if (d.disc > 0) html += `<div class="rcpt-row"><span>ส่วนลด</span><span style="color:var(--orange)">-${money(d.disc)}</span></div>`;
+  html += `<div class="rcpt-row"><span>ยอดสุทธิ</span><span>${money(d.grand)}</span></div>`;
+  html+='<div class="rcpt-row"><span>วิธีชำระเงิน</span><span>'+escHtml(d.payLabel||'')+'</span></div>';
+  if (d.payLabel === 'เงินสด') html += `<div class="rcpt-row"><span>รับเงิน</span><span>${money(d.recv)}</span></div><div class="rcpt-row"><span>เงินทอน</span><span>${money(Math.max(0,d.change))}</span></div>`;
   html += `<div class="rcpt-div"></div><div class="rcpt-row" style="font-size:10px;color:var(--text-l)"><span>${escHtml(d.rcpId)}</span><span>${escHtml(d.dateStr)} ${escHtml(d.timeStr)}</span></div>`;
   if (d.note) html += `<div class="rcpt-row" style="font-size:11px"><span>📝 ${escHtml(d.note)}</span></div>`;
   document.getElementById('rcptBox').innerHTML = html;
+  document.getElementById('toastEl').classList.remove('show');
   om('successModal');
 }
-function closeSuccess() { cm('successModal'); clearCart(); document.getElementById('recvInput').value = ''; calcChange(); }
+function closeSuccess() { cm('successModal'); }
+window.addEventListener('afterprint',()=>{
+  const dialog=document.querySelector('#successModal.open');
+  if(dialog&&!dialog.contains(document.activeElement))dialog.querySelector('.mbtn-ok').focus();
+});
 
 // ── MODAL HELPERS ──
 const modalOrigins=new Map(), modalInert=new Map();
@@ -973,12 +1020,13 @@ function om(id) {
   modal.classList.add('open');modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');
   const title=modal.querySelector('.modal-title');if(title){title.id=id+'Title';modal.setAttribute('aria-labelledby',title.id);}
   for(const child of document.body.children){if(child===modal||['SCRIPT','STYLE','LINK'].includes(child.tagName))continue;if(!modalInert.has(child))modalInert.set(child,child.inert);child.inert=true;}
-  modal.inert=false;(modalControls(modal).find(e=>e.matches('input,textarea,select'))||modalControls(modal)[0])?.focus();
+  modal.inert=false;(modal.querySelector('.success-title')||modalControls(modal).find(e=>e.matches('input,textarea,select'))||modalControls(modal)[0])?.focus();
 }
 function cm(id) {
   const modal=document.getElementById(id);modal.classList.remove('open');modal.removeAttribute('aria-modal');
   for(const [el,was] of modalInert)el.inert=was;modalInert.clear();
   const origin=modalOrigins.get(id);modalOrigins.delete(id);
+  if(id==='successModal'&&(!origin||origin===document.body||origin.disabled)){document.querySelector('.cat-search input').focus();return;}
   (origin?.isConnected?origin:document.querySelector('.cat-search input'))?.focus();
 }
 function showLoad() { document.getElementById('loadingBar').style.width='70%'; }
@@ -1042,9 +1090,10 @@ document.addEventListener('keydown', e => {
   const modal=document.querySelector('.modal-bg.open');
   if(modal){
     if(e.key==='Escape'){e.preventDefault();cm(modal.id);return;}
-    if(e.key==='Tab'){const nodes=modalControls(modal),first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}
+    if(e.key==='Tab'){const nodes=modalControls(modal),first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&(document.activeElement===first||document.activeElement===modal.querySelector('.success-title'))){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}
     return;
   }
+  if(saleBusy)return;
   if (['INPUT','TEXTAREA','SELECT','BUTTON','A'].includes(e.target.tagName)) return;
   if (e.key === 'Enter') doCheckout();
   if (e.key === 'F2') { e.preventDefault(); openDiscModal(); }

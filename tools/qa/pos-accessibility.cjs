@@ -119,7 +119,7 @@ async function checkKeyboardPath(p,width,height){
   });
   const pathForward=['.ci:last-child .cs-btn:last-child','.btn-clear','.btn-note',
     '.cat-btn','.cat-search input','.mc','.mc', ...Array(4).fill('.sc-btn'),
-    '#recvInput', ...Array(4).fill('.pay-btn'),'#btnPay'];
+    ...Array(4).fill('.pay-btn'),'#recvInput',...Array(4).fill('#quickCash button'),'#btnPay'];
   const steps=[];
   for(const key of ['Tab','Shift+Tab']){
     const sequence=key==='Tab'?pathForward:pathForward.slice(0,-1).reverse();

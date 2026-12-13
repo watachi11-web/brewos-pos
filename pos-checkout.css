@@ -1,0 +1,55 @@
+/* Checkout shares the POS cart, payment controls and modal shell. */
+.rp{width:clamp(270px,25vw,360px);font-variant-numeric:tabular-nums}
+.rp-head,.rp-foot{padding:10px 14px}
+.rp-title,.success-title{font-size:20px;letter-spacing:0}
+.rp-body{gap:12px;padding:12px;min-height:0}
+.rp-body>*{flex:none}
+.rp-sum-row,.rp-sum-val,.rp-pay-lbl,.rp-recv-lbl,.rp-total-lbl,.rp-change-lbl,.pay-btn-lbl{font-size:14px;letter-spacing:0}
+.rp-total-block,.btn-pay{background:#143d2b;border-radius:16px}
+.rp-total-lbl,.rp-total-sym{color:#f7e9d6}
+.rp-total-main{font-size:clamp(26px,2.5vw,38px);min-width:0;overflow-wrap:anywhere}
+.pay-grid,#quickCash{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pay-btn{padding:7px 4px}
+.pay-btn svg{width:24px;height:24px}
+.pay-btn.active{background:#e7f1e7;border-color:#143d2b;box-shadow:inset 0 0 0 1px #143d2b}
+.pay-btn.active :is(svg,.pay-btn-lbl,.pay-btn-key){color:#143d2b;stroke:currentColor}
+.pay-btn-key{font-size:11px;color:#53685e}
+.rp-recv-input{font-size:24px;padding-right:44px}
+#quickCash{margin:10px 0}
+#quickCash button,#saleRecover{border:1px solid #aab9ad;border-radius:10px;background:white;color:#143d2b;font-size:15px;font-weight:650;min-height:44px}
+#quickCash button:hover{background:#f7e9d6}
+.rp-change,#paymentHint{background:#f7e9d6;padding:12px;border-radius:12px;flex-wrap:wrap;gap:6px}
+#paymentHint,#saleFeedback,#salePendingText{font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+#paymentHint{margin:0}
+#saleFeedback:not(:empty){padding:8px 0}
+.btn-pay{font-size:16px;min-height:56px;flex-wrap:wrap}
+.btn-pay small{color:#f7e9d6}
+#saleRecover{width:100%}
+body:has(#successModal.open) .loading-bar{display:none}
+.success-center{width:min(460px,96vw);border-top:5px solid #f26c21;padding:18px}
+.success-title{margin:0 0 16px}
+.rcpt-box{background:#fffdf8;padding:16px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.rcpt-row{font-size:14px;gap:12px;line-height:1.55;margin-bottom:7px;flex-wrap:wrap}
+.rcpt-row span{min-width:0}
+.rcpt-mod{color:#53685e;font-size:13px}
+.rcpt-div{border-top:1px dashed #aab9ad;background:none;margin:12px 0}
+.success-center .modal-row{flex-wrap:wrap}
+.success-center .modal-btn{flex:1 1 125px;font-size:14px}
+@media(max-width:1024px){.rp{width:235px}.rp-body{padding:10px}.rp-foot{padding:10px}}
+@media(max-width:780px){
+ html,body{height:auto;overflow:auto}
+ .main{flex-direction:column;overflow:visible}
+ .cp{order:0;overflow:visible}.lp{order:1;width:100%}.rp{order:2;width:100%}
+ .rp-body,.lp-items,.menu-grid{overflow:visible;flex:none}
+ .rp-body,.rp-foot{padding:16px}
+ .rp-body{gap:16px}
+ .rp-total-main{font-size:32px}
+}
+@media print{
+ html,body{height:auto!important;overflow:visible!important;background:white!important;padding:0!important;display:block!important}
+ body>*{display:none!important}
+ body:not(:has(#successModal.open)) #printNotice{display:block!important}
+ #successModal.open,#successModal.open .modal,#rcptBox{display:block!important;position:static;width:100%;max-height:none;overflow:visible;padding:0;margin:0;border:0;box-shadow:none;background:white;backdrop-filter:none;color:black}
+ #successModal .modal>*:not(#rcptBox){display:none!important}
+ .rcpt-row,.rcpt-mod,.rcpt-row span{color:black!important;font-size:10pt;break-inside:avoid}
+}
