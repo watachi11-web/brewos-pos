@@ -1,0 +1,8 @@
+:root{--brew-forest:#203B2D;--brew-cream:#F3E8D5;--brew-sage:#A7BDAF;--brew-accent:#DF803E;--brew-muted:#526C5C;--brew-surface:#FAF9F6}
+.brew-icon{width:20px;height:20px;flex:none;vertical-align:middle}
+.brew-category .brew-icon{width:18px;height:18px}
+.brew-category{display:inline-flex;align-items:center;gap:6px;border:1px solid #dddcd4;border-radius:999px;padding:10px 16px;background:#fffdf8;color:var(--brew-muted);font:600 14px system-ui;cursor:pointer}
+.brew-category[aria-pressed=true]{background:var(--brew-forest);color:var(--brew-cream);border-color:var(--brew-forest)}
+.brew-category:focus-visible,.brew-nav:focus-visible{outline:2px solid var(--brew-accent);outline-offset:2px}
+.brew-nav{display:flex;align-items:center;gap:10px;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:var(--brew-sage);font:500 14px system-ui;text-align:left;cursor:pointer}
+.brew-nav[aria-current=page]{background:var(--brew-cream);color:var(--brew-forest)}
