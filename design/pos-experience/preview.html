@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>BrewOS · POS Experience / Phase 03</title>
+  <link rel="stylesheet" href="prototype.css">
+  <script src="prototype.js" defer></script>
+</head>
+<body class="brew-pos">
+  <a class="skip" href="#catalog">ข้ามไปเลือกสินค้า</a>
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><symbol id="dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="pos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13v3m3-3v3m4-3v3m3-3v3"/></symbol>
+<symbol id="orders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 10h6m-6 4h6m-6 4h4"/></symbol>
+<symbol id="inventory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9M8 5l9 5"/></symbol>
+<symbol id="recipe-cost" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM3 11h18M3 14h2m14 0h2M10 7h4M8 7a4 4 0 0 1 8 0M8 3V2m8 1V2"/></symbol>
+<symbol id="crm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></symbol>
+<symbol id="finance" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 7l13-4v2M21 11h-6a3 3 0 0 0 0 6h6M15 14h.1"/></symbol>
+<symbol id="daily-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></symbol>
+<symbol id="monthly-control" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 16v-5m5 5V6m5 10V9"/><path d="m6 7 5-4 6 3 4-3"/></symbol>
+<symbol id="suppliers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h12v12H3zM15 9h4l3 4v4h-7M19 9v4h3"/><circle cx="7" cy="18" r="2" fill="currentColor" stroke="none"/><circle cx="18" cy="18" r="2" fill="currentColor" stroke="none"/></symbol>
+<symbol id="reports" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3a9 9 0 1 0 10 10H11zM15 2v7h7a8 8 0 0 0-7-7z"/></symbol>
+<symbol id="settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h3m5 0h10M3 12h10m5 0h3M3 18h5m5 0h8"/><circle cx="8.5" cy="6" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/><circle cx="10.5" cy="18" r="2.5"/></symbol>
+<symbol id="food-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v19M19 3c-4 3-4 9 0 10h2M21 3v19"/></symbol>
+<symbol id="food-sandwiches" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v2H3zM3 16l3 2 3-2 3 2 3-2 3 2 3-2M3 19h18v2H3z"/></symbol>
+<symbol id="food-salad-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18a9 9 0 0 1-18 0ZM7 12C2 7 8 3 12 8c-1-5 5-7 7-3 2 3-1 5-3 7M12 8v4"/></symbol>
+<symbol id="food-noodles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h18a9 9 0 0 1-18 0ZM5 13v-3q0-3 3-3t3 3v3M14 13V8M17 13V8M4 5l17-3M5 8l16-3"/></symbol>
+<symbol id="food-drinks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-2 13H7L5 8ZM4 8h16M12 8l2-5 5-1M8 14h8"/></symbol>
+<symbol id="food-signature" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></symbol>
+<symbol id="food-classic-iced" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h12l-1 12H6L5 9ZM17 10h2a3 3 0 0 1 0 6h-2M7 5h10M10 5l1-3M8 12h3v3H8zM12 16h2v2h-2z"/></symbol>
+<symbol id="food-toast" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10C0 6 5 3 12 3s12 3 7 7v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1Z M8 17V9M12 17V9M16 17V9"/></symbol>
+<symbol id="food-snacks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a4 4 0 0 1-5-5A9 9 0 1 0 21 13c0-1-.3-2-1-3Z"/><path d="M8 9h.01M7 15h.01M12 17h.01M15 12h.01" stroke-width="3"/></symbol>
+<symbol id="food-break-set" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C4 8 5 1 9 4l3 4ZM12 8c8 0 7-7 3-4l-3 4Z"/></symbol></svg>
+  <div class="demo-banner">DESIGN PREVIEW <span>ข้อมูลสมมติ · ไม่รับชำระเงินจริง</span><span class="phase">PHASE 03</span></div>
+  <header class="topbar">
+    <div class="brand">BrewOS<span>.</span><small>POINT OF SALE</small></div>
+    <div class="store"><strong>หน้าร้าน / Counter 01</strong><span>พื้นที่ทดลองงานออกแบบ</span></div>
+    <span class="staff">พนักงานตัวอย่าง <b>BW</b></span>
+  </header>
+  <div class="workspace">
+    <aside class="rail" aria-label="บริบทหน้า POS">
+      <div class="rail-active"><svg aria-hidden="true"><use href="#pos"/></svg><span>POS</span></div>
+      <div class="rail-foot">03<br><span>DESIGN</span></div>
+    </aside>
+    <main id="catalog" tabindex="-1">
+      <div class="section-title"><div><p class="eyebrow">A GOOD DAY STARTS HERE</p><h1>รับออเดอร์ใหม่</h1><p class="muted">เลือกเมนูที่ใช่ แล้วไปต่อที่ตะกร้า</p></div><span class="tag">เมนูตัวอย่าง</span></div>
+      <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><span class="sr-only">ค้นหาสินค้า</span><input id="search" type="search" placeholder="ค้นหาชื่อเมนู หรือราคา…" autocomplete="off"><button id="clear-search" aria-label="ล้างคำค้นหา" hidden>×</button></label>
+      <div id="categories" class="categories" role="group" aria-label="หมวดหมู่สินค้า"></div>
+      <div class="catalog-meta"><span id="results" role="status"></span><span>ลำดับเมนูตัวอย่างคงที่</span></div>
+      <div id="products" class="products" aria-label="สินค้า"></div>
+      <details class="review-tools"><summary>เครื่องมือทดสอบสถานะต้นแบบ</summary><div class="review-grid"><label>รายการสินค้า<select id="catalog-state"><option value="ready">พร้อมใช้งาน</option><option value="loading">กำลังโหลด</option><option value="error">โหลดไม่สำเร็จ</option><option value="empty">ไม่มีสินค้า</option></select></label><label>ผลการชำระจำลอง<select id="checkout-outcome"><option value="success">สำเร็จ</option><option value="failure">ล้มเหลวก่อนบันทึก</option><option value="pending">ยังยืนยันผลไม่ได้</option></select></label></div><p>สถานะเหล่านี้เป็นการจำลองในหน่วยความจำเท่านั้น รีเฟรชหน้าเพื่อเริ่มใหม่</p></details>
+    </main>
+    <aside id="cart-panel" class="cart" aria-labelledby="cart-title" tabindex="-1">
+      <div class="cart-head"><div><p class="eyebrow">CURRENT ORDER</p><h2 id="cart-title">รายการขาย <span id="cart-count" class="count">0</span></h2></div><button id="clear-cart" class="text-button" disabled>ล้างบิล</button></div>
+      <div class="customer"><svg aria-hidden="true"><use href="#crm"/></svg><div><strong>ลูกค้าทั่วไป</strong><span>Walk-in · บิลตัวอย่าง</span></div></div>
+      <div id="cart-lines" class="cart-lines"></div>
+      <div class="cart-bottom">
+        <details><summary>หมายเหตุ / ส่วนลด</summary><label>หมายเหตุออเดอร์<textarea id="order-note" rows="2" maxlength="200" placeholder="เช่น แยกน้ำแข็ง"></textarea></label><button id="discount-open" class="secondary full">เพิ่ม / แก้ไขส่วนลด</button></details>
+        <dl class="totals"><div><dt>ยอดสินค้า</dt><dd id="subtotal">฿0.00</dd></div><div><dt>ส่วนลด <span id="discount-label"></span></dt><dd id="discount-total">−฿0.00</dd></div><div class="grand"><dt>ยอดสุทธิ</dt><dd id="grand-total">฿0.00</dd></div></dl>
+        <button id="checkout-open" class="primary full" disabled>ไปชำระเงิน <span aria-hidden="true">→</span></button>
+        <p class="cart-caption">ตรวจรายการก่อนชำระ · ตัวอย่างเท่านั้น</p>
+      </div>
+    </aside>
+  </div>
+  <a id="mobile-cart" class="mobile-cart" href="#cart-panel">ดูตะกร้า <span>0 ชิ้น · ฿0.00</span> ↓</a>
+  <div id="announcement" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="modifier-dialog" aria-labelledby="modifier-title"><form id="modifier-form"><div class="dialog-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2 id="modifier-title">ปรับแต่งเมนู</h2></div><button type="button" class="close" data-close aria-label="ปิดตัวเลือก">×</button></div><p id="modifier-name"></p><fieldset><legend>ระดับความหวาน <span class="muted">· ต้องเลือก</span></legend><label class="choice"><input type="radio" name="sweetness" value="normal" required> หวานปกติ</label><label class="choice"><input type="radio" name="sweetness" value="less"> หวานน้อย</label><label class="choice"><input type="radio" name="sweetness" value="none"> ไม่หวาน</label></fieldset><fieldset><legend>นม <span class="muted">· ต้องเลือก</span></legend><label class="choice"><input type="radio" name="milk" value="regular" required checked> นมปกติ <span>+฿0</span></label><label class="choice"><input type="radio" name="milk" value="oat"> นมโอ๊ต <span>+฿20</span></label></fieldset><button class="primary full" type="submit">เพิ่มลงตะกร้า</button></form></dialog>
+  <dialog id="discount-dialog" aria-labelledby="discount-title"><form id="discount-form"><div class="dialog-heading"><h2 id="discount-title">ส่วนลดบิล</h2><button type="button" class="close" data-close aria-label="ปิดส่วนลด">×</button></div><label>รูปแบบ<select id="discount-type"><option value="amt">จำนวนเงิน (บาท)</option><option value="pct">เปอร์เซ็นต์ (%)</option></select></label><label>มูลค่าส่วนลด<input id="discount-value" type="number" min="0" step="0.01" required value="0"></label><label>เหตุผล<input id="discount-reason" maxlength="100" placeholder="ระบุเหตุผล (ถ้ามี)"></label><p class="muted">การคำนวณตัวอย่าง ไม่ใช่กติกาส่วนลดใหม่ของร้าน</p><button class="primary full" type="submit">ใช้ส่วนลด</button></form></dialog>
+  <dialog id="clear-dialog" aria-labelledby="clear-title"><div class="dialog-heading"><h2 id="clear-title">ล้างบิลตัวอย่างนี้?</h2><button class="close" data-close aria-label="ปิดการยืนยัน">×</button></div><p>สินค้า ส่วนลด และหมายเหตุในบิลนี้จะถูกล้าง</p><div class="actions"><button class="secondary" data-close autofocus>เก็บบิลไว้</button><button class="danger" id="confirm-clear">ล้างบิล</button></div></dialog>
+  <dialog id="checkout-dialog" aria-labelledby="checkout-title"><div class="dialog-heading"><div><p class="eyebrow">REVIEW & CHECKOUT</p><h2 id="checkout-title">ชำระเงินตัวอย่าง</h2></div><button class="close" data-close aria-label="กลับไปแก้ไขบิล">×</button></div><div id="checkout-review"></div><p id="checkout-note" class="muted"></p><div class="checkout-total"><span>ยอดสุทธิ</span><strong id="checkout-total"></strong></div><div id="payment-controls"><fieldset><legend>ช่องทางชำระเงิน</legend><div class="payment-grid"><label class="choice"><input type="radio" name="payment" value="cash" checked> เงินสด</label><label class="choice"><input type="radio" name="payment" value="qr"> QR Code</label><label class="choice"><input type="radio" name="payment" value="card"> บัตรเครดิต</label><label class="choice"><input type="radio" name="payment" value="transfer"> โอนเงิน</label></div></fieldset><div id="cash-fields"><label>รับเงิน (บาท)<input id="cash-received" type="number" inputmode="decimal" min="0" step="0.01" aria-describedby="cash-error"></label><div class="actions cash-actions"><button class="secondary" id="exact-cash">พอดี</button><button class="secondary" data-cash="100">฿100</button><button class="secondary" data-cash="500">฿500</button><button class="secondary" data-cash="1000">฿1,000</button></div><p id="cash-error" class="error"></p><div class="change">เงินทอน <strong id="cash-change">฿0.00</strong></div></div><p id="noncash-note" class="notice" hidden>จำลองการยืนยันช่องทางชำระเงิน ไม่มี QR จริงหรือการเรียกเก็บเงิน</p></div><div id="payment-status" role="status" tabindex="-1"></div><button id="submit-payment" class="primary full" disabled>ยืนยันการชำระจำลอง</button><button id="recover-payment" class="secondary full" hidden>ตรวจผลบิลจำลองเดิม</button><button id="new-order" class="primary full" hidden>เริ่มบิลใหม่</button><p class="cart-caption">ไม่บันทึกยอดขาย ไม่ตัดสต๊อก ไม่พิมพ์ใบเสร็จจริง</p></dialog>
+</body>
+</html>
