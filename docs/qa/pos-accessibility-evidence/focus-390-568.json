@@ -1,0 +1,501 @@
+{
+  "width": 390,
+  "height": 568,
+  "steps": [
+    {
+      "key": "Tab",
+      "target": "+",
+      "matches": true,
+      "top": 239.78125,
+      "bottom": 327.78125,
+      "limit": 432,
+      "ring": 0,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Tab",
+      "target": "ล้างรายการ",
+      "matches": true,
+      "top": 323.78125,
+      "bottom": 415.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Tab",
+      "target": "หมายเหตุ",
+      "matches": true,
+      "top": 323.78125,
+      "bottom": 415.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Tab",
+      "target": "ทั้งหมด",
+      "matches": true,
+      "top": 239.78125,
+      "bottom": 327.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Tab",
+      "target": "",
+      "matches": true,
+      "top": 343.78125,
+      "bottom": 431.78125,
+      "limit": 568,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Tab",
+      "target": "🍽\nเพิ่มรูปได้\nแซนวิ",
+      "matches": true,
+      "top": -27.21875,
+      "bottom": 458.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        false,
+        true,
+        false
+      ],
+      "oversize": true
+    },
+    {
+      "key": "Tab",
+      "target": "🍽\nเพิ่มรูปได้\nแซนวิ",
+      "matches": true,
+      "top": -27.21875,
+      "bottom": 458.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        false,
+        true,
+        false
+      ],
+      "oversize": true
+    },
+    {
+      "key": "Tab",
+      "target": "ส่วนลด",
+      "matches": true,
+      "top": 327.78125,
+      "bottom": 415.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Tab",
+      "target": "หมายเหตุ",
+      "matches": true,
+      "top": 327.78125,
+      "bottom": 415.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Tab",
+      "target": "สมาชิก",
+      "matches": true,
+      "top": 327.78125,
+      "bottom": 415.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Tab",
+      "target": "อื่นๆ",
+      "matches": true,
+      "top": 327.78125,
+      "bottom": 415.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Tab",
+      "target": "recvInput",
+      "matches": true,
+      "top": 238.78125,
+      "bottom": 329.78125,
+      "limit": 568,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Tab",
+      "target": "เงินสด\nF6",
+      "matches": true,
+      "top": 280.78125,
+      "bottom": 415.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Tab",
+      "target": "QR Code\nF7",
+      "matches": true,
+      "top": 280.78125,
+      "bottom": 415.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Tab",
+      "target": "บัตรเครดิต\nF8",
+      "matches": true,
+      "top": 280.78125,
+      "bottom": 415.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Tab",
+      "target": "โอนเงิน\nF9",
+      "matches": true,
+      "top": 280.78125,
+      "bottom": 415.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Tab",
+      "target": "btnPay",
+      "matches": true,
+      "top": 331.78125,
+      "bottom": 415.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Shift+Tab",
+      "target": "โอนเงิน\nF9",
+      "matches": true,
+      "top": 158.78125,
+      "bottom": 293.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Shift+Tab",
+      "target": "บัตรเครดิต\nF8",
+      "matches": true,
+      "top": 158.78125,
+      "bottom": 293.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Shift+Tab",
+      "target": "QR Code\nF7",
+      "matches": true,
+      "top": 15.78125,
+      "bottom": 150.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Shift+Tab",
+      "target": "เงินสด\nF6",
+      "matches": true,
+      "top": 15.78125,
+      "bottom": 150.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Shift+Tab",
+      "target": "recvInput",
+      "matches": true,
+      "top": 238.78125,
+      "bottom": 329.78125,
+      "limit": 568,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Shift+Tab",
+      "target": "อื่นๆ",
+      "matches": true,
+      "top": 239.78125,
+      "bottom": 327.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Shift+Tab",
+      "target": "สมาชิก",
+      "matches": true,
+      "top": 239.78125,
+      "bottom": 327.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Shift+Tab",
+      "target": "หมายเหตุ",
+      "matches": true,
+      "top": 135.78125,
+      "bottom": 223.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Shift+Tab",
+      "target": "ส่วนลด",
+      "matches": true,
+      "top": 135.78125,
+      "bottom": 223.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Shift+Tab",
+      "target": "🍽\nเพิ่มรูปได้\nแซนวิ",
+      "matches": true,
+      "top": -27.21875,
+      "bottom": 458.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        false,
+        true,
+        false
+      ],
+      "oversize": true
+    },
+    {
+      "key": "Shift+Tab",
+      "target": "🍽\nเพิ่มรูปได้\nแซนวิ",
+      "matches": true,
+      "top": -27.21875,
+      "bottom": 458.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        false,
+        true,
+        false
+      ],
+      "oversize": true
+    },
+    {
+      "key": "Shift+Tab",
+      "target": "",
+      "matches": true,
+      "top": 239.78125,
+      "bottom": 327.78125,
+      "limit": 568,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Shift+Tab",
+      "target": "ทั้งหมด",
+      "matches": true,
+      "top": 135.78125,
+      "bottom": 223.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Shift+Tab",
+      "target": "หมายเหตุ",
+      "matches": true,
+      "top": 237.78125,
+      "bottom": 329.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Shift+Tab",
+      "target": "ล้างรายการ",
+      "matches": true,
+      "top": 237.78125,
+      "bottom": 329.78125,
+      "limit": 432,
+      "ring": 12,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    },
+    {
+      "key": "Shift+Tab",
+      "target": "+",
+      "matches": true,
+      "top": 15.78125,
+      "bottom": 103.78125,
+      "limit": 432,
+      "ring": 0,
+      "visible": [
+        true,
+        true,
+        true
+      ],
+      "oversize": false
+    }
+  ]
+}
