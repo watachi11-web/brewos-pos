@@ -1,0 +1,44 @@
+✔ Bangkok completed-day range spans 90 days across UTC date boundary (49.412458ms)
+✔ quantity excludes unpaid/cancelled/out of range and rejects unknown IDs (0.219542ms)
+✔ duplicate orders and lines count only once; invalid quantities ignored (0.079625ms)
+✔ truncated or malformed responses fail closed (0.112833ms)
+✔ pins precede sales, sorting stays in brand/category slots and preserves ties (0.708958ms)
+✔ reader supplies range and cap without mutations (0.278375ms)
+✔ brand_editor: one script-free home link and shared stylesheet (1.057083ms)
+✔ crm: one script-free home link and shared stylesheet (1.278ms)
+✔ daily_close: one script-free home link and shared stylesheet (0.519792ms)
+✔ finance: one script-free home link and shared stylesheet (1.370209ms)
+✔ inventory: one script-free home link and shared stylesheet (0.948334ms)
+✔ kitchen: one script-free home link and shared stylesheet (0.526375ms)
+✔ monthly_control: one script-free home link and shared stylesheet (0.988833ms)
+✔ orders: one script-free home link and shared stylesheet (1.228917ms)
+✔ pos: one script-free home link and shared stylesheet (1.022875ms)
+✔ recipe: one script-free home link and shared stylesheet (0.64075ms)
+✔ reports: one script-free home link and shared stylesheet (0.532709ms)
+✔ settings: one script-free home link and shared stylesheet (0.222959ms)
+✔ suppliers: one script-free home link and shared stylesheet (0.562833ms)
+✔ all inline JavaScript still parses (7.521666ms)
+✔ navigation is touch-sized, keyboard-visible and print-hidden (0.138625ms)
+✔ unknown and inherited category names use trusted generic SVG and plain-text label (3.358875ms)
+✔ customer normalization accepts CRM and legacy shapes without losing IDs (1.07375ms)
+✔ CRM table/detail treat customer fields and IDs as text (44.164583ms)
+✔ Kitchen escapes names, quantities and order IDs outside executable handlers (0.606375ms)
+✔ POS searches full_name and binds member clicks without interpolating HTML (1.004125ms)
+✔ POS receipt preserves special characters without rendering user HTML (0.637542ms)
+✔ retired login has navigation, no credentials or authentication simulation (0.195583ms)
+✔ sale intent and receipt are durable before the only POST; matched success clears it (2.065709ms)
+✔ lost sale response persists across reload and blocks another sale (0.565084ms)
+✔ absent, mismatched or unverified journal never permits a second POST (1.03775ms)
+✔ recovery acknowledges only the exact verified journal; requires idempotent result (0.220167ms)
+✔ only proven no-write failures clear intent; malformed success stays pending (0.1255ms)
+✔ storage failure and unsupported locks fail before any sale (0.10875ms)
+✔ two tabs cannot overwrite an uncertain sale intent (0.312166ms)
+✔ a storage error after server success retains the pending request for verified recovery (0.155417ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.870833

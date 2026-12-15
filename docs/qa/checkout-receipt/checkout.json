@@ -1,0 +1,105 @@
+{
+  "synthetic": true,
+  "results": [
+    {
+      "width": 320,
+      "height": 568,
+      "methods": [
+        "cash",
+        "qr",
+        "card",
+        "transfer"
+      ],
+      "change": 414.75,
+      "recoveredChange": 779.75,
+      "copyPreservedEditableCart": true,
+      "printStates": [
+        "edit",
+        "busy",
+        "confirmed",
+        "copy",
+        "failed",
+        "pending",
+        "unverified",
+        "recovered"
+      ],
+      "pendingReloadAndTab": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 850,
+      "methods": [
+        "cash",
+        "qr",
+        "card",
+        "transfer"
+      ],
+      "change": 414.75,
+      "recoveredChange": 779.75,
+      "copyPreservedEditableCart": true,
+      "printStates": [
+        "edit",
+        "busy",
+        "confirmed",
+        "copy",
+        "failed",
+        "pending",
+        "unverified",
+        "recovered"
+      ],
+      "pendingReloadAndTab": true,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "height": 850,
+      "methods": [
+        "cash",
+        "qr",
+        "card",
+        "transfer"
+      ],
+      "change": 414.75,
+      "recoveredChange": 779.75,
+      "copyPreservedEditableCart": true,
+      "printStates": [
+        "edit",
+        "busy",
+        "confirmed",
+        "copy",
+        "failed",
+        "pending",
+        "unverified",
+        "recovered"
+      ],
+      "pendingReloadAndTab": true,
+      "errors": []
+    },
+    {
+      "width": 1280,
+      "height": 850,
+      "methods": [
+        "cash",
+        "qr",
+        "card",
+        "transfer"
+      ],
+      "change": 414.75,
+      "recoveredChange": 779.75,
+      "copyPreservedEditableCart": true,
+      "printStates": [
+        "edit",
+        "busy",
+        "confirmed",
+        "copy",
+        "failed",
+        "pending",
+        "unverified",
+        "recovered"
+      ],
+      "pendingReloadAndTab": true,
+      "errors": []
+    }
+  ]
+}
